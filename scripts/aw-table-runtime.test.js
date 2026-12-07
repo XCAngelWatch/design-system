@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { planActions, planActionColumn, reduceQuery, createRequestCoordinator } = require('../project/demos/aw-table');
+const { planActions, planActionColumn, reduceQuery, createRequestCoordinator, resolveStickyLayout } = require('../project/demos/aw-table');
 const action = (key, width = 40, extra = {}) => ({ key, width, ...extra });
 const normal = Array.from({ length: 5 }, (_, n) => action(String(n)));
 for (let n = 0; n <= 5; n++) {
@@ -84,4 +84,40 @@ const actionCombinations = [normal.slice(0, 1), normal.slice(0, 3), normal, [act
 const budget = planActionColumn(actionCombinations, 600, 40, 8);
 assert.equal(budget, Math.max(...actionCombinations.map(items => planActions(items, 600, 40, 8).width)));
 assert.equal(planActionColumn([...actionCombinations].reverse(), 600, 40, 8), budget, 'page ordering cannot change the declared action budget');
+assert.deepEqual(
+  resolveStickyLayout({ inOverlay: false, measuredOffsetHeader: 60, measuredOffsetScroll: 0 }),
+  { offsetHeader: 60, offsetScroll: 0 },
+  'unbounded page tables enable sticky header and bottom horizontal scrollbar by default'
+);
+assert.equal(
+  resolveStickyLayout({ scrollY: 420, inOverlay: false, measuredOffsetHeader: 60, measuredOffsetScroll: 0 }),
+  false,
+  'explicit scrollY uses bounded body scrolling instead of viewport sticky'
+);
+assert.equal(
+  resolveStickyLayout({ sticky: false, inOverlay: false, measuredOffsetHeader: 60, measuredOffsetScroll: 0 }),
+  false,
+  'explicit sticky: false disables viewport sticky'
+);
+assert.equal(
+  resolveStickyLayout({ inOverlay: true, measuredOffsetHeader: 60, measuredOffsetScroll: 0 }),
+  false,
+  'tables inside modal or drawer dialogs disable viewport sticky unless explicitly opted in'
+);
+assert.deepEqual(
+  resolveStickyLayout({ sticky: { offsetHeader: 0 }, inOverlay: true, measuredOffsetHeader: 60, measuredOffsetScroll: 56 }),
+  { offsetHeader: 0, offsetScroll: 56 },
+  'partial sticky offset overrides preserve measured fallback on the remaining axis'
+);
+assert.deepEqual(
+  resolveStickyLayout({
+    inOverlay: false,
+    viewportHeight: 640,
+    primaryOffsetHeader: 60,
+    measuredOffsetHeader: 320,
+    measuredOffsetScroll: 56
+  }),
+  { offsetHeader: 60, offsetScroll: 56 },
+  'oversized mobile stacked headers cap back to the primary topbar while keeping bottom nav scroll offset'
+);
 console.log('AWTable synchronous request ownership and declared action budgets passed');

@@ -387,7 +387,12 @@
       "unfreezeOrder": ["secondary-left", "actions-right", "primary-left"],
       "measurement": "content-box-without-double-subtraction",
       "measurementInvalidation": ["container", "locale", "font", "density", "definitions"],
-      "virtualization": "explicit-performance-tested-native"
+      "virtualization": "explicit-performance-tested-native",
+      "stickyDefault": "viewport-header-and-bottom-scrollbar-when-unbounded",
+      "stickyDisabledWhen": ["explicit-scrollY", "overlay-dialog", "explicit-false"],
+      "stickyOffsets": "auto-measured-sticky-headers-and-fixed-bottom-nav-with-mobile-header-cap",
+      "stickyStacking": "root-isolate-below-app-sticky-bars",
+      "stickyPageChangeScroll": "reset-above-table-body-when-scrolled-past-header"
     },
     "paginationLayout": {
       "total": "left",
@@ -409,7 +414,8 @@
       "resetAtDefaultQuery": "no-read-clear-selection-and-draft",
       "refresh": "preserve-applied-query",
       "requestResult": "latest-query-only",
-      "remoteDataResliced": false
+      "remoteDataResliced": false,
+      "localRowPipeline": ["localFilter", "localCompare-including-hidden-sort-column", "external-pagination-clamp-and-slice"]
     },
     "request": {
       "gate": ["ready", "waiting", "blocked"],
@@ -445,6 +451,8 @@
       "keyboardMenus": true,
       "focusReturn": true,
       "fullValueOnFocusAndTouch": true,
+      "ellipsisFullValueWhen": "actual-clip",
+      "ellipsisFullValueTriggers": ["hover", "focus", "click"],
       "namedFocusableScrollRegion": true,
       "scrollFocusWhen": "actual-overflow",
       "focusReturnPolicy": "valid-trigger-or-neighbor-without-stealing-focus"

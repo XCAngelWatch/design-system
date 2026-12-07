@@ -166,8 +166,14 @@ if (!contract.decisionRecords?.includes('docs/decisions/specs/2026-10-21-aw-tabl
     !same(contract.awTable.actions.exceptions, ['danger', 'insufficient-container-width']) ||
     contract.awTable.layout.cellPaddingInline !== 16 || contract.awTable.layout.selectionWidth !== 40 ||
     !same(contract.awTable.layout.densityMinRowHeights, [32, 40, 48]) ||
+    contract.awTable.layout.stickyDefault !== 'viewport-header-and-bottom-scrollbar-when-unbounded' ||
+    !same(contract.awTable.layout.stickyDisabledWhen, ['explicit-scrollY', 'overlay-dialog', 'explicit-false']) ||
+    contract.awTable.layout.stickyOffsets !== 'auto-measured-sticky-headers-and-fixed-bottom-nav-with-mobile-header-cap' ||
+    contract.awTable.layout.stickyStacking !== 'root-isolate-below-app-sticky-bars' ||
+    contract.awTable.layout.stickyPageChangeScroll !== 'reset-above-table-body-when-scrolled-past-header' ||
     contract.awTable.query.event !== 'onQueryChange' || !contract.awTable.query.oneCommitPerInteraction ||
     contract.awTable.query.remoteDataResliced !== false ||
+    !same(contract.awTable.query.localRowPipeline, ['localFilter', 'localCompare-including-hidden-sort-column', 'external-pagination-clamp-and-slice']) ||
     contract.awTable.standaloneRefreshControl !== false ||
     contract.awTable.composition.includes('column-settings') ||
     contract.awTable.query.search !== 'always-request-once-with-validated-draft' ||
@@ -269,6 +275,8 @@ if (contract.awTable?.interactionSpecification !== 'docs/components/aw-table-int
     contract.awTable.request.writeAutoRetry !== false ||
     contract.awTable.selection.batchSnapshot !== 'freeze-at-confirmation-or-direct-trigger' ||
     contract.awTable.selection.unknownOutcome !== 'verify-before-retry' ||
+    contract.awTable.accessibility.ellipsisFullValueWhen !== 'actual-clip' ||
+    !same(contract.awTable.accessibility.ellipsisFullValueTriggers, ['hover', 'focus', 'click']) ||
     contract.awTable.accessibility.scrollFocusWhen !== 'actual-overflow') {
   errors.push('AWTable: documented reuse, request ownership, context isolation, and interaction boundaries required');
 }

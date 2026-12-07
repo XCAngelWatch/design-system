@@ -289,6 +289,16 @@ actionColumnWidth = 32px 单元格横向留白
 
 宽屏/窄屏结构沿用源断点；固定列、动作收纳采用真实容器预算。任何情况下只允许表格区域横滚，不产生整个页面横向溢出。
 
+### 视口吸顶表头与吸底横向滚动条（默认布局）
+
+当每页展示 20 / 50 / 100 / 200 行且列总宽超过容器时，若横向滚动条只出现在表格 DOM 末尾，用户必须滚到页面最底部拖动滚动条，再滚回上方查看表头和前排数据。为消除该往返滚动反模式，`AWTable` 在未显式配置 `layout.scrollY` 且不处于模态/抽屉弹层（`[role="dialog"]` / `[aria-modal="true"]`）内时，默认启用原生 `Table` 的 `sticky={{ offsetHeader, offsetScroll }}`：
+
+- **表头吸顶（`offsetHeader`）**：自动测量视口顶部处于 `sticky` / `fixed` 的语义 `<header>` 高度（例如 60px 应用顶栏与可选吸顶 `PageHeader`）。移动端窄屏若多行堆叠吸顶页头总高度超过视口高度的 40%，自动回退到最顶层主导航顶栏高度，确保表格数据区不被吸顶头挤压。
+- **横向滚动条吸底（`offsetScroll`）**：自动测量视口底部处于 `fixed` 的语义 `<nav>` / `<footer>` 高度（例如 `< 768px` 下的 56px `MobileTabBar`），使吸底横向滚动条始终贴合可视区下沿且不与底部导航重叠。
+- **显式覆盖与关闭**：`layout.scrollY` 有正数值时改用固定高度表体滚动（表头与横向滚动条天然固定在盒模型上下沿），不叠加视口 `sticky`；弹窗内嵌表默认关闭视口 `sticky`；调用方也可传 `layout={{ sticky: false }}` 显式关闭，或传 `layout={{ sticky: { offsetHeader, offsetScroll } }}` 按轴覆盖任一偏移并保留另一轴的自动测量。
+- **层叠隔离与主题 Token**：`AWTable` 根容器设置 `isolation: isolate`，将 AntD 内部根据列数动态计算的 sticky `z-index` 限制在组件独立层叠上下文中，防止吸顶表头或吸底滚动条盖过外壳顶栏（`--aw-z-fixed`）、吸顶页头（`--aw-z-sticky`）或移动端底栏（`--aw-z-overlay`）。吸底滚动条轨道与滑块统一消费 `--aw-bg-elevated`、`--aw-border-2`、`--aw-shadow-1`、`--aw-text-3` 与 `--aw-primary`，在 Light / Dark 双主题下显式对齐，不使用 `darkAlgorithm` 或硬编码颜色。
+- **翻页与排序回到表体顶部**：前台翻页、改页大小或排序提交后，`scrollY` 模式将表体容器 `scrollTop` 归零；视口 `sticky` 模式仅在表体首行已滚过吸顶表头下沿时平滑/即时回到吸顶表头正下方首行，不改动当前横向滚动偏移，也不抢夺键盘焦点。
+
 ## 查询、分页与请求契约
 
 ### 统一查询模型
@@ -382,7 +392,7 @@ type AWTableQueryEvent = {
 | `selection` | `scope`、受控 `value: AWSelectionValue`、`onChange(value, event)`、按行可选状态、保留/失效策略；关闭时无选择列 |
 | `pagination` | `false`、`internal` 或 `external`；外置时 AWTable 不创建第二个分页出口 |
 | `density` | 受控密度或继承应用密度；不是另起一套主题 |
-| `layout` | 语义宽度覆盖、冻结优先级、滚动高度和虚拟化等能力开关 |
+| `layout` | 可选 `{ scrollY?: number; sticky?: boolean \| { offsetHeader?: number; offsetScroll?: number } }` 及语义宽度/虚拟化扩展；未设 `scrollY` 且非弹窗内嵌时默认启用视口吸顶表头与吸底横向滚动条 |
 | `localFilter` | 仅 local 模式可用的 `(record, appliedFilters) => boolean`，在完整 rows 上执行 |
 | `slots` | 可选 summary（结果工具栏左侧摘要）、toolbar（右侧业务动作/视图切换）、batchBar、empty、error、expandedRow 等受控扩展；显示列由 AWTable 在右侧 toolbar 内容之后统一生成，不能绕过动作契约 |
 | `className/style/classNames/styles` | 根容器和 AntD Semantic DOM 样式透传，消费者实现核对锁定版本 |
@@ -403,6 +413,16 @@ type AWColumnWidth = {
 type AWTableColumnSettings = {
   schemaVersion: number;
   scopeKey: string; // 稳定用户/租户标识，不含凭据；与表格 id、版本共同隔离
+};
+
+type AWTableStickyOffsets = {
+  offsetHeader?: number;
+  offsetScroll?: number;
+};
+
+type AWTableLayoutConfig = {
+  scrollY?: number;
+  sticky?: boolean | AWTableStickyOffsets; // 未设 scrollY 且非模态弹层内时默认启用
 };
 
 // AWColumn 的可选字段；其他列字段沿用现有列契约。
@@ -574,7 +594,7 @@ function ResourceList({ contextKey, requestGate, loadRows, resolveActions, execu
 </AWTableRegion>
 ```
 
-local 模式启用排序时列需提供 `localCompare(a, b)`，启用筛选时调用方需提供 `localFilter(record, appliedFilters)`；执行顺序为完整集合筛选 → 排序 → 分页。remote 模式禁止使用这两个本地转换入口，共享层不能按翻译后的文字猜测领域排序。无 query 的静态示例中 `staticColumns` 不声明排序，也不启用筛选或分页；一旦需要查询交互就必须传 query 与 onQueryChange。remote 与 local 的输入契约应以 TypeScript 判别联合实现，防止把服务端一页数据当成完整集合。
+local 模式启用排序时列需提供 `localCompare(a, b)`，启用筛选时调用方需提供 `localFilter(record, appliedFilters)`；执行顺序为完整集合筛选 → 排序（即使当前排序列已通过 `columnSettings` 隐藏，仍按原始列定义继续生效）→ 外置分页越界页码夹取与切片。remote 模式禁止使用这两个本地转换入口，共享层不能按翻译后的文字猜测领域排序。无 query 的静态示例中 `staticColumns` 不声明排序，也不启用筛选或分页；一旦需要查询交互就必须传 query 与 onQueryChange。remote 与 local 的输入契约应以 TypeScript 判别联合实现，防止把服务端一页数据当成完整集合。
 
 ## 国际化、主题与无障碍
 
@@ -584,7 +604,7 @@ local 模式启用排序时列需提供 `localCompare(a, b)`，启用筛选时�
 - 横滚区域有本地化名称并可键盘进入；有溢出时可使用键盘滚动，不引入无意义的额外 Tab 停靠点。
 - 菜单触发器有可访问名称、展开状态和关联关系；支持 Enter/Space 打开、方向键选择、Escape 关闭并返回触发器。菜单挂载位置不能被表格 overflow 或固定列遮挡。
 - 排序头宣布当前排序方向；表头复选框可表达半选态。动作、详情链接和选择彼此不触发。
-- 省略内容提供键盘和触屏可访问的完整值，不依赖 hover。禁用原因使用可聚焦说明入口或相应 ARIA 关联。
+- 省略内容仅在 `ResizeObserver` 实测真实发生横向截断（`scrollWidth > clientWidth`，字体就绪后复核）时才挂载 `tabIndex={0}` 与全文 Tooltip（支持 `hover` / `focus` / `click`），不依赖纯 hover，也不把未截断的普通单元格变成多余的键盘 Tab 停靠点。禁用原因使用可聚焦说明入口或相应 ARIA 关联。
 - 刷新说明通过不占布局高度的屏幕阅读器 live region 宣布，已有结果加载时不插入可见文字提示条；结果数量同样克制播报，避免每个单元格重复播报。选择条出现、状态更新和菜单操作不抢走正在输入的焦点。
 - 遵循 reduced-motion；不以动画表达唯一状态。200% 缩放下按钮和关键内容仍可操作。
 
@@ -594,7 +614,7 @@ local 模式启用排序时列需提供 `localCompare(a, b)`，启用筛选时�
 | --- | --- |
 | 动作 | 0/1/2/3/4/多项；只有危险项；危险＋普通；禁用；权限与状态不同的行；加载反馈 |
 | 宽度 | 1–3 项不误折叠；4 项默认 2＋更多；3 普通＋危险项也为 2＋更多；逐级收纳；主操作＋更多无法容纳；语言切换；空页和翻页稳定宽度 |
-| 列 | 声明式配置与最小可读宽度；固定列退让；选择/展开列计入 scroll.x；无整页横向溢出；显示列入口与视图切换同组且独立于表头，窄屏入口可达 |
+| 列 | 声明式配置与最小可读宽度；固定列退让；选择/展开列计入 scroll.x；无整页横向溢出；显示列入口与视图切换同组且独立于表头，窄屏入口可达；未设 scrollY 的页面级表格默认吸顶表头与视口吸底横向滚动条（兼容顶栏/吸顶页头/40% 窄屏头高上限与移动端底栏偏移，`isolation: isolate` 不越层，双主题 `--aw-*` 滚动条 token），弹窗内嵌与显式 `scrollY` / `sticky: false` 正确退出 |
 | 列显隐 | 默认全列；必选列不可隐藏；草稿应用/取消/恢复默认；0 请求、页码/排序不变；身份/表格/版本隔离；坏缓存降级；新增列可见；忽略旧 OTA 缓存 |
 | 主题与语言 | Light/Dark；zh_CN/en/es/pt/fr/ru；最长动作和表头；三档密度；200% 缩放 |
 | 尺寸 | 390/480/576/768/1024/1280/1366/1440/1920px，同时验证机构树、抽屉与内嵌表的实际内容宽度 |

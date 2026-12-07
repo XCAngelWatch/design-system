@@ -66,6 +66,28 @@
       return Math.max(width, planActions(items, available, moreWidth, gap).width);
     }, 0);
   }
+  var MAX_STICKY_HEADER_VIEWPORT_RATIO = 0.4;
+  function resolveStickyLayout(options) {
+    var input = options || {};
+    if (input.sticky === false) return false;
+    if (typeof input.scrollY === 'number' && Number.isFinite(input.scrollY) && input.scrollY > 0) return false;
+    if (input.sticky === undefined && input.inOverlay) return false;
+    var viewportHeight = typeof input.viewportHeight === 'number' && Number.isFinite(input.viewportHeight) && input.viewportHeight > 0 ? input.viewportHeight : 0;
+    var primaryHeader = typeof input.primaryOffsetHeader === 'number' && Number.isFinite(input.primaryOffsetHeader) && input.primaryOffsetHeader >= 0 ? Math.round(input.primaryOffsetHeader) : 0;
+    var rawMeasuredHeader = typeof input.measuredOffsetHeader === 'number' && Number.isFinite(input.measuredOffsetHeader) && input.measuredOffsetHeader >= 0 ? Math.round(input.measuredOffsetHeader) : primaryHeader;
+    var measuredHeader = viewportHeight > 0 && rawMeasuredHeader > viewportHeight * MAX_STICKY_HEADER_VIEWPORT_RATIO
+      ? (primaryHeader <= viewportHeight * MAX_STICKY_HEADER_VIEWPORT_RATIO ? primaryHeader : 0)
+      : rawMeasuredHeader;
+    var measuredScroll = typeof input.measuredOffsetScroll === 'number' && Number.isFinite(input.measuredOffsetScroll) && input.measuredOffsetScroll >= 0 ? Math.round(input.measuredOffsetScroll) : 0;
+    var explicit = typeof input.sticky === 'object' && input.sticky !== null ? input.sticky : null;
+    var offsetHeader = explicit && typeof explicit.offsetHeader === 'number' && Number.isFinite(explicit.offsetHeader)
+      ? Math.max(0, Math.round(explicit.offsetHeader))
+      : measuredHeader;
+    var offsetScroll = explicit && typeof explicit.offsetScroll === 'number' && Number.isFinite(explicit.offsetScroll)
+      ? Math.max(0, Math.round(explicit.offsetScroll))
+      : measuredScroll;
+    return { offsetHeader: offsetHeader, offsetScroll: offsetScroll };
+  }
   var dispose = null;
   function mount(slot) {
     if (dispose) { dispose(); dispose = null; }
@@ -671,5 +693,5 @@
     render();
     dispose = function () { alive = false; cancelRequest(); auxiliaryTimers.forEach(clearTimeout); auxiliaryTimers.clear(); actionCleanups.forEach(function (cleanup) { cleanup(); }); filters.destroy(); observer.disconnect(); closeMenu(false); if (dialog) dialog.remove(); if (document.fonts) document.fonts.removeEventListener('loadingdone', onFontsChange); document.removeEventListener('pointerdown', outside); document.removeEventListener('scroll', onScroll, true); };
   }
-  return { mount: mount, planActions: planActions, planActionColumn: planActionColumn, reduceQuery: reduceQuery, createRequestCoordinator: createRequestCoordinator };
+  return { mount: mount, planActions: planActions, planActionColumn: planActionColumn, reduceQuery: reduceQuery, createRequestCoordinator: createRequestCoordinator, resolveStickyLayout: resolveStickyLayout };
 });
