@@ -178,6 +178,16 @@ if (!contract.decisionRecords?.includes('docs/decisions/specs/2026-10-21-aw-tabl
     contract.awTable.composition.includes('column-settings') ||
     contract.awTable.query.search !== 'always-request-once-with-validated-draft' ||
     contract.awTable.query.unchangedSearch !== 'reload-current-page' ||
+    contract.awTable.query.searchRetainsPageSize !== true ||
+    contract.awTable.query.unchangedPagination !== 'no-event' ||
+    contract.awTable.query.remotePageCorrection !== 'one-follow-up-after-success' ||
+    contract.awTable.query.localPagination !== 'same-effective-page-for-render-and-selection' ||
+    !same(contract.awTable.layout.numericMeasurement, {
+      semantics: ['number', 'dateTime', 'amount', 'size'],
+      input: 'declared-measureValues',
+      method: 'rendered-tabular-glyph-width',
+      cellPadding: 'once'
+    }) ||
     contract.awTable.selection.defaultSelectAll !== 'current-page' ||
     !fs.existsSync(path.join(root, contract.awTable.specification))) {
   errors.push('AWTable: unified component, layout, query, and action contract drifted');
@@ -217,7 +227,20 @@ if (!same(contract.awTable?.columnSettings, {
   total: 'left',
   controls: 'right',
   narrow: 'wrap-without-clipping',
-  tableAndCard: 'shared-presentation-single-event-owner'
+  tableAndCard: 'shared-presentation-single-event-owner',
+  placement: 'below-results-separate-from-horizontal-scrollbar',
+  pagedTableDefault: 'internal',
+  externalComponent: 'AppPagination',
+  externalUseCases: ['cards', 'operation-records-with-pending-navigation', 'compact-overlays'],
+  viewSwitchPreserves: ['page', 'pageSize', 'appliedFilters'],
+  standard: {
+    showPageSize: true,
+    quickJumpMinPageCount: 5
+  },
+  compact: {
+    showQuickJump: false,
+    showPageSizeAboveTotal: 50
+  }
 })) {
   errors.push('AWTable: right-toolbar icon visibility, protected columns, isolated draft preferences and shared pagination required');
 }
@@ -251,12 +274,20 @@ if (contract.awTable?.filters?.name !== 'AWTableFilters' || !contract.awTable.fi
     contract.awTable.filters.touchTargetMinHeight !== 44 ||
     !same(contract.awTable.filters.touchTargetWhen, ['coarse-pointer', 'container-max-575px']) ||
     contract.awTable.filters.defaultSubmitMode !== 'explicit' ||
+    !same(contract.awTable.filters.submitModes, ['explicit', 'immediate']) ||
+    contract.awTable.filters.imeEnter !== 'does-not-submit-while-composing' ||
+    !same(contract.awTable.filters.immediate, {
+      trigger: 'effective-normalized-draft-change',
+      textComposition: 'apply-after-composition-end',
+      debounce: 'caller-policy-for-text',
+      submitButton: false
+    }) ||
     contract.awTable.filters.activeCountSource !== 'normalized-applied' ||
     contract.awTable.filters.rangeCountsAs !== 1 || !contract.awTable.filters.zeroAndFalseAreValues ||
     !contract.awTable.filters.collapsePreservesDraftAndApplied || !contract.awTable.filters.submitIncludesCollapsedFields ||
     contract.awTable.filters.collapseEmitsQuery !== false || contract.awTable.filters.externalContextReset !== false ||
     contract.awTable.filters.businessIcons !== false) {
-  errors.push('AWTableFilters: shared tracks, 16px spacing, three compositions, touch targets, applied count and explicit submission required');
+  errors.push('AWTableFilters: shared layout and count, explicit/immediate submission, and IME protection required');
 }
 if (contract.awTable?.interactionSpecification !== 'docs/components/aw-table-interactions.md' ||
     contract.awTable?.consumerReuseEvidence !== 'docs/decisions/audits/2026-10-21-awtable-consumer-reuse.md' ||

@@ -584,3 +584,60 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The list blueprint has three columns of fields in each filter group. */
+.list-blueprint-filters .aw-table-filter-primary,
+.list-blueprint-filters .aw-table-filter-advanced {
+  --aw-filter-tracks: minmax(0, 1fr);
+}
+
+.list-blueprint-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--aw-text-2);
+  font-size: 14px;
+}
+
+.list-blueprint-filter-field .input,
+.list-blueprint-filters .aw-table-filter-submit-actions .btn {
+  min-height: var(--aw-filter-control-height);
+}
+
+.list-blueprint-pager {
+  margin-top: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  overflow: visible;
+}
+
+.list-blueprint-pager .total {
+  margin-inline-end: auto;
+}
+
+@container aw-table-region (max-width: 575px) {
+  .list-blueprint-pager .total {
+    flex-basis: 100%;
+  }
+}
+
+@container aw-filters (max-width: 575px) {
+  .list-blueprint-filters .aw-table-filter-span-2 {
+    grid-column: span 1;
+  }
+}
+
+@container aw-filters (min-width: 576px) {
+  .list-blueprint-filters .aw-table-filter-primary,
+  .list-blueprint-filters .aw-table-filter-advanced {
+    --aw-filter-tracks: repeat(2, minmax(0, 320px));
+  }
+}
+
+@container aw-filters (min-width: 704px) {
+  .list-blueprint-filters .aw-table-filter-primary,
+  .list-blueprint-filters .aw-table-filter-advanced {
+    --aw-filter-tracks: repeat(3, minmax(0, 320px));
+  }
+}

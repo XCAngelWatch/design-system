@@ -4,7 +4,7 @@
   root.__AW_I18N__.register('en-US', 'ecosystem', {
   "t001": "Implementation · Ecosystem Integrations",
   "t002": "Ecosystem Library Integration",
-  "t003": "This page illustrates 10 complex scenarios. The current consumer uses TMSChart and AntD AppTable; the other ecosystem cards are candidates for evaluation. Their shared goal is to",
+  "t003": "This page illustrates 10 complex scenarios. The current consumer uses TMSChart and AWTable built on AntD; the other ecosystem cards are candidates for evaluation. Their shared goal is to",
   "t004": "consume design tokens",
   "t005": ". Each card is a",
   "t006": "token-applied visual reference",
@@ -51,7 +51,7 @@
   "t047": "Candidate illustration · custom nodes and state management are not integrated",
   "t048": "VirtualTable · Virtual table",
   "t049": "Smooth scrolling for 50k+ device rows · Frozen columns · Draggable column widths",
-  "t050": "Current AppTable uses AntD; x/y must be numeric when virtual is enabled",
+  "t050": "AWTable uses AntD. When virtual scrolling is enabled, scroll.x and scroll.y must be numeric",
   "t051": "Status",
   "t052": "Firmware",
   "t053": "Heartbeat",

@@ -164,10 +164,12 @@
         status: index % 3 ? 'published' : 'draft', model: index % 2 ? 'P10' : 'K1352', version: '1.2.' + index,
         created: '2026-10-' + String(1 + index % 21).padStart(2, '0'), updated: '2026-10-21 09:30:00' };
     }); }
-    var records = fixtures(56, context); resultRecords = records.slice();
+    var records = fixtures(96, context); resultRecords = records.slice();
     var viewport = host.querySelector('[data-aw-viewport]');
     var body = host.querySelector('[data-aw-body]');
     var summary = host.querySelector('[data-aw-summary]');
+    var jumpForm = host.querySelector('[data-aw-page-jump-form]');
+    var jumpInput = jumpForm.querySelector('[data-aw-page-jump]');
     var feedback = host.querySelector('[data-aw-feedback]');
     var batch = host.querySelector('[data-aw-batch]');
     var menu, menuAnchor, trigger, dialog, pending = new Set();
@@ -372,7 +374,11 @@
       pageSelect.disabled = state === 'stale-error' || !pageRows.length || JSON.stringify(query) !== JSON.stringify(resultQuery) || isRequestPending() || gate !== 'ready' || batchBusy || state === 'error';
       batch.hidden = selected.size === 0;
       batch.querySelector('span').textContent = text('selected', { n: selected.size });
-      summary.textContent = hasResult || state === 'empty' ? text('summary', { total: all.length, page: displayQuery.page, pages: Math.ceil(all.length / displayQuery.pageSize) || 1 }) : text('totalUnknown');
+      var pages = Math.ceil(all.length / displayQuery.pageSize);
+      summary.textContent = hasResult || state === 'empty' ? text('summary', { total: all.length, page: displayQuery.page, pages: pages || 1 }) : text('totalUnknown');
+      jumpForm.hidden = pages < 5;
+      jumpInput.max = String(pages);
+      jumpInput.disabled = !canQuery();
       host.querySelector('[data-aw-command="previous"]').disabled = !canQuery() || query.page <= 1;
       host.querySelector('[data-aw-command="next"]').disabled = !canQuery() || query.page * query.pageSize >= all.length;
       host.querySelector('[data-aw-page-size]').disabled = !canQuery();
@@ -450,7 +456,7 @@
       if (dialog) { dialog.close(); dialog.remove(); dialog = null; }
       scenario = value; context = 'A'; gate = 'ready'; hasResult = true; resultContext = context;
       query = Object.assign({}, initialQuery); resultQuery = Object.assign({}, initialQuery);
-      records = fixtures(value === 'delete-last' ? 21 : 56, context); resultRecords = records.slice();
+      records = fixtures(value === 'delete-last' ? 21 : 96, context); resultRecords = records.slice();
       selected.clear(); batchBusy = false; batchOutcome = null; batchSnapshot = []; optionsFailed = false; optionsBusy = false;
       setState('ready'); scenarioNote = text('scenarioReady'); logs = [];
       host.querySelector('[data-aw-filters]').reset();
@@ -604,6 +610,17 @@
       else if (action === 'retry') requestRows();
       else if (action === 'more') openMenu(buttonNode);
       else run(action, buttonNode.dataset.awRow, buttonNode);
+    });
+    function jumpToPage() {
+      var page = jumpInput.valueAsNumber;
+      jumpInput.value = '';
+      if (jumpForm.hidden || !canQuery() || !Number.isInteger(page)) return;
+      commit({ type: 'page', value: Math.max(1, Math.min(page, Number(jumpInput.max))) });
+    }
+    jumpForm.addEventListener('submit', function (event) { event.preventDefault(); jumpToPage(); });
+    jumpInput.addEventListener('blur', function (event) {
+      if (!event.relatedTarget || !event.relatedTarget.closest('[data-aw-page-jump-form], .aw-table-footer')) jumpToPage();
+      else jumpInput.value = '';
     });
     host.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') showColumnTooltip(false);

@@ -16,7 +16,7 @@ async function open(page, config) {
     localStorage.setItem('aw-locale', locale); localStorage.setItem('aw-theme', theme);
   }, config);
   await page.goto(url);
-  await page.waitForFunction(() => document.querySelectorAll('[data-aw-example-form][data-applied-count]').length === 3);
+  await page.waitForFunction(() => document.querySelectorAll('[data-aw-example-form][data-applied-count]').length === 4);
 }
 async function interactions(page) {
   const forms = Object.fromEntries(await Promise.all(['standard', 'context', 'compact'].map(async kind =>
@@ -29,6 +29,22 @@ async function interactions(page) {
     await form.locator('[data-aw-filter-reset]').click();
     check(await count(form) === 0 && await form.locator('[data-aw-filter="search"]').inputValue() === '', kind + ': Reset restores defaults');
   }
+  const immediate = page.locator('[data-aw-filter-example="immediate"] [data-aw-example-form]');
+  const immediateText = immediate.locator('[data-aw-filter="search"]');
+  check(await immediate.locator('[type="submit"]').count() === 0, 'immediate layout has no Search button');
+  await immediateText.dispatchEvent('compositionstart');
+  await immediateText.fill('sample');
+  await immediateText.press('Enter');
+  check(await count(immediate) === 0, 'intermediate composition and Enter leave the applied query unchanged');
+  await immediateText.dispatchEvent('compositionend', { data: 'sample' });
+  check(await count(immediate) === 1, 'completed composition applies the keyword');
+  await immediate.locator('[data-aw-filter="status"]').selectOption('published');
+  check(await count(immediate) === 2, 'immediate selection applies without submitting');
+  await immediate.locator('[data-aw-filter-reset]').click();
+  check(await count(immediate) === 0 && await immediateText.inputValue() === '', 'immediate Reset restores defaults');
+  await immediate.locator('[data-aw-filter-reset]').click();
+  const feedback = page.locator('[data-aw-filter-example="immediate"] [data-aw-example-result]');
+  check(/已是默认值|already active/.test(await feedback.textContent()), 'default Reset identifies the unchanged query');
   const standard = forms.standard, toggle = standard.locator('[data-aw-filter-toggle]');
   const advanced = standard.locator('[data-aw-filter-advanced]'), dates = standard.locator('[data-aw-filter="createdRange"]');
   await toggle.click();

@@ -271,7 +271,7 @@
     "consumerReuseEvidence": "docs/decisions/audits/2026-10-21-awtable-consumer-reuse.md",
     "delivery": {
       "source": "specification-and-interactive-demo",
-      "consumer": "approved-app-install-tasks-and-ota-workspace-implementation",
+      "consumer": "verified-tms2.5-web-ui-implementations",
       "publishedRuntimePackage": false
     },
     "engine": "antd-native-table",
@@ -324,6 +324,14 @@
       "zeroCountVisible": true,
       "fields": "caller-schema",
       "defaultSubmitMode": "explicit",
+      "submitModes": ["explicit", "immediate"],
+      "imeEnter": "does-not-submit-while-composing",
+      "immediate": {
+        "trigger": "effective-normalized-draft-change",
+        "textComposition": "apply-after-composition-end",
+        "debounce": "caller-policy-for-text",
+        "submitButton": false
+      },
       "draftSeparateFromApplied": true,
       "activeCountSource": "normalized-applied",
       "rangeCountsAs": 1,
@@ -386,6 +394,12 @@
       "freezeBudget": "container-minus-at-least-one-key-data-column-min-width",
       "unfreezeOrder": ["secondary-left", "actions-right", "primary-left"],
       "measurement": "content-box-without-double-subtraction",
+      "numericMeasurement": {
+        "semantics": ["number", "dateTime", "amount", "size"],
+        "input": "declared-measureValues",
+        "method": "rendered-tabular-glyph-width",
+        "cellPadding": "once"
+      },
       "measurementInvalidation": ["container", "locale", "font", "density", "definitions"],
       "virtualization": "explicit-performance-tested-native",
       "stickyDefault": "viewport-header-and-bottom-scrollbar-when-unbounded",
@@ -398,7 +412,20 @@
       "total": "left",
       "controls": "right",
       "narrow": "wrap-without-clipping",
-      "tableAndCard": "shared-presentation-single-event-owner"
+      "tableAndCard": "shared-presentation-single-event-owner",
+      "placement": "below-results-separate-from-horizontal-scrollbar",
+      "pagedTableDefault": "internal",
+      "externalComponent": "AppPagination",
+      "externalUseCases": ["cards", "operation-records-with-pending-navigation", "compact-overlays"],
+      "viewSwitchPreserves": ["page", "pageSize", "appliedFilters"],
+      "standard": {
+        "showPageSize": true,
+        "quickJumpMinPageCount": 5
+      },
+      "compact": {
+        "showQuickJump": false,
+        "showPageSizeAboveTotal": 50
+      }
     },
     "query": {
       "event": "onQueryChange",
@@ -409,6 +436,10 @@
       "filterChange": "first-page",
       "search": "always-request-once-with-validated-draft",
       "unchangedSearch": "reload-current-page",
+      "searchRetainsPageSize": true,
+      "unchangedPagination": "no-event",
+      "remotePageCorrection": "one-follow-up-after-success",
+      "localPagination": "same-effective-page-for-render-and-selection",
       "searchWhilePending": "prevent-duplicate-request",
       "coordinator": "one-synchronous-admission-and-request-owner",
       "resetAtDefaultQuery": "no-read-clear-selection-and-draft",

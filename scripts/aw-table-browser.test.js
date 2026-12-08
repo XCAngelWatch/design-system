@@ -316,6 +316,16 @@ async function verifyDeveloperGuides(page, { width, locale, theme, findings, sho
       const search = demo.locator('form[data-aw-filters] [type="submit"]');
       const idle = () => page.waitForFunction(() => !document.querySelector('form[data-aw-filters] [type="submit"]').disabled);
       const first = () => demo.locator('tbody tr').first();
+      const jump = demo.locator('[data-aw-page-jump]');
+      check(await jump.isVisible(), 'standard pagination exposes jumping at exactly five pages');
+      await jump.fill('5'); await jump.press('Enter'); await settled(page);
+      check(JSON.parse(await demo.getAttribute('data-aw-query')).page === 5 && await r() === 1, 'jumping commits one list request');
+      await jump.fill('5'); await jump.press('Enter');
+      check(await r() === 1, 'jumping to the current page does not request again');
+      const pageSize = demo.locator('[data-aw-page-size]');
+      await pageSize.selectOption('50'); await settled(page);
+      check(await jump.isHidden() && JSON.parse(await demo.getAttribute('data-aw-query')).page === 1, 'changing page size returns to page one and hides jumping below five pages');
+      await pageSize.selectOption('20'); await settled(page);
       await openDemoSettings(demo);
       for (let n = 0; n <= 5; n++) {
         await demo.locator('[data-aw-count]').selectOption(String(n));

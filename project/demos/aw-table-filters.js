@@ -68,8 +68,10 @@
   function mount(form, options) {
     var fields = options.fields;
     var expanded = options.expanded === true, busy = false, externalBusy = false, alive = true;
+    var immediate = options.mode === 'immediate', composing = false;
     var applied = normalize(fields, options.applied || options.defaults || {});
     var toggle = form.querySelector('[data-aw-filter-toggle]');
+    var submitButton = form.querySelector('[type="submit"]');
     var advanced = form.querySelector('[data-aw-filter-advanced]');
     var count = form.querySelector('[data-aw-filter-count]');
     var summary = form.querySelector('[data-aw-filter-errors]');
@@ -121,24 +123,24 @@
       var advancedCount = countActive(fields, applied, true);
       count.textContent = options.text('enabledCount', { count: countActive(fields, applied) });
       form.dataset.appliedCount = String(countActive(fields, applied));
-      toggle.hidden = !fields.some(function (field) { return field.advanced; });
       advanced.hidden = !expanded;
-      toggle.setAttribute('aria-expanded', String(expanded));
-      toggle.querySelector('span').textContent = options.text(expanded ? 'collapseFilters' : 'expandFilters') + (advancedCount ? ' (' + advancedCount + ')' : '');
-      form.querySelector('[type="submit"]').disabled = busy || externalBusy;
+      if (toggle) {
+        toggle.hidden = !fields.some(function (field) { return field.advanced; });
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.querySelector('span').textContent = options.text(expanded ? 'collapseFilters' : 'expandFilters') + (advancedCount ? ' (' + advancedCount + ')' : '');
+      }
+      if (submitButton) submitButton.disabled = busy || externalBusy;
       form.querySelector('[data-aw-filter-reset]').disabled = busy || externalBusy;
       form.setAttribute('aria-busy', String(busy || externalBusy));
     }
     function setExpanded(value) {
-      if (!value && advanced.contains(document.activeElement)) toggle.focus();
+      if (!value && toggle && advanced.contains(document.activeElement)) toggle.focus();
       expanded = value; paint();
       if (options.onExpandedChange) options.onExpandedChange(value);
     }
-    async function submit(event) {
-      event.preventDefault(); event.stopPropagation();
-      if (busy || externalBusy) return;
+    async function submit(draft) {
+      if (busy || externalBusy || composing) return;
       clearErrors();
-      var draft = read();
       var errors = options.validate ? options.validate(draft) : validateRanges(fields, draft);
       fields.forEach(function (field) {
         if (controls(field).some(function (input) { return input.validity && input.validity.badInput; })) errors[field.id] = 'invalid';
@@ -151,8 +153,7 @@
         controls(invalid).forEach(function (input) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', summary.id); });
         controls(invalid)[0].focus(); return;
       }
-      var submitButton = form.querySelector('[type="submit"]');
-      var returnFocus = document.activeElement === submitButton;
+      var returnFocus = submitButton && document.activeElement === submitButton;
       busy = true; paint();
       try { await options.onApply(draft); }
       finally { if (alive) { busy = false; paint(); if (returnFocus && document.activeElement === document.body) submitButton.focus(); } }
@@ -164,20 +165,33 @@
         options.onReset(normalize(fields, options.defaults || {}));
       }
     }
-    function input() { clearErrors(); if (options.onDraftChange) options.onDraftChange(read()); }
-    function keydown(event) {
-      if (event.key === 'Enter' && (event.isComposing || event.keyCode === 229)) event.preventDefault();
+    function submitForm(event) {
+      event.preventDefault(); event.stopPropagation();
+      if (!immediate) void submit(read());
     }
-    form.addEventListener('submit', submit);
+    function input(event) {
+      clearErrors();
+      var draft = read();
+      if (options.onDraftChange) options.onDraftChange(draft);
+      if (immediate && !event.isComposing && JSON.stringify(draft) !== JSON.stringify(applied)) void submit(draft);
+    }
+    function startComposition() { composing = true; }
+    function endComposition(event) { composing = false; input(event); }
+    function keydown(event) {
+      if (event.key === 'Enter' && (composing || event.isComposing || event.keyCode === 229)) event.preventDefault();
+    }
+    form.addEventListener('submit', submitForm);
     form.addEventListener('click', click);
     form.addEventListener('input', input);
+    form.addEventListener('compositionstart', startComposition);
+    form.addEventListener('compositionend', endComposition);
     form.addEventListener('keydown', keydown);
     write(options.draft || options.applied || options.defaults || {}); paint();
     return {
       readDraft: read,
       setApplied: function (value) { applied = normalize(fields, value); paint(); },
       setSubmitting: function (value) { externalBusy = Boolean(value); paint(); },
-      destroy: function () { alive = false; if (resizeObserver) resizeObserver.disconnect(); else window.removeEventListener('resize', updateLayout); form.removeEventListener('submit', submit); form.removeEventListener('click', click); form.removeEventListener('input', input); form.removeEventListener('keydown', keydown); }
+      destroy: function () { alive = false; if (resizeObserver) resizeObserver.disconnect(); else window.removeEventListener('resize', updateLayout); form.removeEventListener('submit', submitForm); form.removeEventListener('click', click); form.removeEventListener('input', input); form.removeEventListener('compositionstart', startComposition); form.removeEventListener('compositionend', endComposition); form.removeEventListener('keydown', keydown); }
     };
   }
   var exampleDisposers = [];
@@ -199,15 +213,17 @@
         var label = example.querySelector('[data-aw-example-label="' + key + '"]');
         return (label ? label.textContent : key).replace(/\{(\w+)\}/g, function (_, name) { return values && values[name] != null ? values[name] : ''; });
       }
+      var mode = example.dataset.awFilterExample === 'immediate' ? 'immediate' : 'submit';
       var controller = mount(form, {
-        fields: fields, defaults: defaults, text: text,
+        fields: fields, defaults: defaults, text: text, mode: mode,
         onApply: function (values) {
           controller.setApplied(values);
           result.textContent = text('applied', { count: countActive(fields, values) });
         },
         onReset: function (values) {
+          var alreadyDefault = form.dataset.appliedCount === '0';
           controller.setApplied(values);
-          result.textContent = text('reset');
+          result.textContent = text(mode === 'immediate' && alreadyDefault ? 'defaultReset' : 'reset');
         }
       });
       function contextChanged(event) {

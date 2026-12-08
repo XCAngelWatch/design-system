@@ -337,7 +337,11 @@ table.dt.dt-resizable thead th:hover .col-resizer { background: var(--aw-border-
 .aw-table-value[data-aw-expanded="true"] { white-space: normal; overflow-wrap: anywhere; }
 .aw-table-date { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .aw-table-footer { justify-content: flex-end; font-variant-numeric: tabular-nums; }
-.aw-table-footer > span { margin-right: auto; }
+.aw-table-footer > span { margin-inline-end: auto; }
+.aw-table-jump input { inline-size: 56px; }
+@container aw-table-region (max-width: 575px) {
+  .aw-table-footer > span { flex-basis: 100%; }
+}
 .aw-table-note { color: var(--aw-text-3); font-size: 13px; margin-block: 8px; }
 .aw-table-batch { display: flex; gap: 16px; padding: 12px; background: var(--aw-primary-bg); }
 .aw-table-state { padding: 32px 16px; text-align: center; }

@@ -4,7 +4,7 @@
   root.__AW_I18N__.register('en-US', 'list-page', {
     "text.001": "Page Blueprints · ListPage",
     "text.002": "List Page",
-    "text.003": "Breadcrumb → AWTableFilters panel → toolbar → batch selection bar → AWTable → pagination. The shared panel provides primary/advanced fields, applied counts and a search footer; business code declares fields, permissions and query semantics.",
+    "text.003": "Breadcrumb → AWTableFilters panel → toolbar → batch selection bar → AWTable → pagination. The panel groups primary and advanced fields. The footer shows the applied count on the left and More Filters, Reset and Search on the right. Explicit search is the default, with immediate filtering available when the page opts in.",
     "text.004": "Home",
     "text.005": "Device Center",
     "text.006": "Device Management",
@@ -38,7 +38,9 @@
     "filters.start": "Start Date",
     "filters.end": "End Date",
     "filters.collapse": "Hide Filters",
-    "filters.static": "Expanded static blueprint; these controls do not submit a query. Collapsing changes visibility only, preserving both draft and applied values. The count reflects applied conditions.",
-    "filters.preview": "Open the AWTableFilters interactive preview"
+    "filters.static": "This blueprint shows the expanded layout. Use the interactive example to verify collapse, applied counts, immediate filtering and Reset.",
+    "filters.preview": "Open the AWTableFilters interactive preview",
+    "pager.note": "Pagination sits below the results. Standard pagination shows the page size selector and enables quick jump at five pages.",
+    "pager.preview": "See the full pagination controls"
   });
 })(typeof window !== 'undefined' ? window : globalThis);

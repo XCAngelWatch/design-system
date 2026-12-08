@@ -5,7 +5,7 @@
 <section class="section" id="ecosystem">
 <p class="section-eyebrow"><span data-i18n="ecosystem:t001">工程落地 · 生态集成</span></p>
 <h2><span data-i18n="ecosystem:t002">生态库集成 Ecosystem</span></h2>
-<p class="lede"><span data-i18n="ecosystem:t003">本页展示 10 类复杂场景的设计参考。当前消费者已使用 TMSChart 和 AntD AppTable；其余生态卡均为待评估候选。共用目标是</span> <b><span data-i18n="ecosystem:t004">套用 design tokens</span></b><span data-i18n="ecosystem:t005">。每张卡展示的是</span> <b><span data-i18n="ecosystem:t006">套色后的视觉示意</span></b><span data-i18n="ecosystem:t007">；采用候选前须确认产品需求、锁定版本、许可证、无障碍和离线资源，不表示已经安装或获准使用。</span></p>
+<p class="lede"><span data-i18n="ecosystem:t003">本页展示 10 类复杂场景的设计参考。当前消费者已使用 TMSChart 和基于 AntD 的 AWTable；其余生态卡均为待评估候选。共用目标是</span> <b><span data-i18n="ecosystem:t004">套用 design tokens</span></b><span data-i18n="ecosystem:t005">。每张卡展示的是</span> <b><span data-i18n="ecosystem:t006">套色后的视觉示意</span></b><span data-i18n="ecosystem:t007">；采用候选前须确认产品需求、锁定版本、许可证、无障碍和离线资源，不表示已经安装或获准使用。</span></p>
 <div class="eco-grid">
 <!-- 1. RealtimeChart -->
 <div class="eco-card">
@@ -112,7 +112,7 @@
 <div class="eco-card">
 <div class="eco-h"><div class="eco-num">06</div><div class="eco-t"><span data-i18n="ecosystem:t048">VirtualTable · 虚拟表格</span></div></div>
 <div class="eco-use"><span data-i18n="ecosystem:t049">大数据设备列表流畅滚动 · 列冻结 · 列拖拽宽度</span></div>
-<div class="eco-pkg"><code>antd Table virtual</code><span class="eco-pkg-note"><span data-i18n="ecosystem:t050">当前 AppTable 使用 AntD；启用 virtual 时 x/y 须为数值</span></span></div>
+<div class="eco-pkg"><code>antd Table virtual</code><span class="eco-pkg-note"><span data-i18n="ecosystem:t050">AWTable 使用 AntD；启用 virtual 时 scroll.x / scroll.y 须为数值</span></span></div>
 <div class="eco-mock vt-mock">
 <div class="vt-head"><span>SN</span><span><span data-i18n="ecosystem:t051">状态</span></span><span><span data-i18n="ecosystem:t052">固件</span></span><span><span data-i18n="ecosystem:t053">心跳</span></span></div>
 <div class="vt-row"><span class="mono">DEV-86420075</span><span><span class="status-dot online"><span data-i18n="ecosystem:t054">在线</span></span></span><span>v3.4.2</span><span><span data-i18n="ecosystem:t055">刚刚</span></span></div>
