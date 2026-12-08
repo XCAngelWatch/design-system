@@ -163,6 +163,7 @@
     "text.159": "Completion, failure, and partial success all enter the Result or details card; partial success must list the failed items.",
     "text.160": "Next action",
     "text.161": "Provide Retry Failed Items, Download Failure Report, View Logs, and Back to List so users do not have to guess the next step.",
-    "text.162": "."
+    "text.162": ".",
+    "asyncFormContract": "Use the Confirm button to submit an AWFormModal form. Dismissal is disabled during validation and saving. On short screens, scroll the body to keep the title and actions accessible. Return focus to the opening control when available."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

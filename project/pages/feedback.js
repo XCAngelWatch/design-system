@@ -38,6 +38,7 @@
 
     <div class="surface">
       <h3 class="card-title"><span data-i18n="feedback:text.069">Modal · 弹窗</span></h3>
+      <p class="lede"><span data-i18n="feedback:asyncFormContract">AWFormModal 表单由确认按钮提交。校验或保存期间锁定关闭操作。短屏时正文可滚动，标题和操作区保持可达，关闭后尽量回到打开入口。</span></p>
       <div class="modal-stage">
         <div class="modal-demo">
           <div class="head"><h4><span data-i18n="feedback:text.070">确认删除设备</span></h4><button class="dialog-close" aria-label="关闭" data-i18n-aria-label="common:close">×</button></div>

@@ -246,7 +246,7 @@
   },
   "pageLayout": {
     "specification": "docs/components/aw-page-layout.md",
-    "components": ["AWPageLayout", "AWPageBody"],
+    "components": ["AWPageLayout", "AWPageBody", "AWTreeListLayout"],
     "pageTypes": ["list", "detail", "form", "wizard", "dashboard"],
     "headerToBody": {
       "owner": "PageHeader",
@@ -257,7 +257,25 @@
       "standard": 16,
       "sections": 24
     },
-    "shellOwnsContentInsetsAndPageScroll": true
+    "shellOwnsContentInsetsAndPageScroll": true,
+    "treeList": {
+      "desktopSidebarWidthPx": 240,
+      "compactSidebarWidthPx": 200,
+      "collapseAtPx": { "tablet": 992, "mobile": 768 },
+      "orgDrawerAtMostPx": 768,
+      "mainTrack": "minmax(0, 1fr)",
+      "preservePagePreset": true
+    }
+  },
+  "asyncFormModal": {
+    "specification": "docs/components/aw-form-modal.md",
+    "component": "AWFormModal",
+    "submitTrigger": "confirm-button",
+    "blockDismissWhilePending": ["cancel", "close-icon", "mask", "escape"],
+    "viewportMarginTotalPx": 32,
+    "scrollArea": "body",
+    "prefill": "untouched-fields-in-current-instance",
+    "focusReturn": "trigger-or-page-fallback"
   },
   "feedback": {
     "providerOrder": ["ConfigProvider", "App"],

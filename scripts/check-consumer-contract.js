@@ -391,13 +391,33 @@ if (!same(contract.pageHeader.backNavigation, {
 }
 if (!same(contract.pageLayout, {
   specification: 'docs/components/aw-page-layout.md',
-  components: ['AWPageLayout', 'AWPageBody'],
+  components: ['AWPageLayout', 'AWPageBody', 'AWTreeListLayout'],
   pageTypes: ['list', 'detail', 'form', 'wizard', 'dashboard'],
   headerToBody: { owner: 'PageHeader', standard: 20, compact: 12 },
   bodySpacing: { standard: 16, sections: 24 },
-  shellOwnsContentInsetsAndPageScroll: true
+  shellOwnsContentInsetsAndPageScroll: true,
+  treeList: {
+    desktopSidebarWidthPx: 240,
+    compactSidebarWidthPx: 200,
+    collapseAtPx: { tablet: 992, mobile: 768 },
+    orgDrawerAtMostPx: 768,
+    mainTrack: 'minmax(0, 1fr)',
+    preservePagePreset: true
+  }
 }) || !fs.existsSync(path.join(root, contract.pageLayout.specification))) {
-  errors.push('pageLayout: expected shared shell, page header spacing and body variants');
+  errors.push('pageLayout: expected shared shell, page header spacing, body and tree-list variants');
+}
+if (!same(contract.asyncFormModal, {
+  specification: 'docs/components/aw-form-modal.md',
+  component: 'AWFormModal',
+  submitTrigger: 'confirm-button',
+  blockDismissWhilePending: ['cancel', 'close-icon', 'mask', 'escape'],
+  viewportMarginTotalPx: 32,
+  scrollArea: 'body',
+  prefill: 'untouched-fields-in-current-instance',
+  focusReturn: 'trigger-or-page-fallback'
+}) || !fs.existsSync(path.join(root, contract.asyncFormModal.specification))) {
+  errors.push('asyncFormModal: expected confirm, pending dismissal, short-screen and instance contracts');
 }
 if (!same(contract.feedback.providerOrder, ['ConfigProvider', 'App']) ||
     contract.feedback.api !== 'App.useApp()' || contract.feedback.staticApiAllowed ||

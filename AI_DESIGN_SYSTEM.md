@@ -55,7 +55,7 @@ AngelWatch TMS 是面向 Android 终端管理的后台系统。核心场景是�
 | 地图 / 围栏 / 轨迹 | 地图主视图 + 条件查询 + 结果面板 | `#/map-page`, `#/datepicker`, `#/tech-stack` |
 | 国际化 | 静态站 zh-CN / en-US 双语言、一套页面结构、Intl.*Format 与 React/AntD 落地约束 | `#/i18n`, `docs/ai-coding-design-reference.md` |
 
-登录后的业务页面使用 [AWPageLayout 与 AWPageBody](docs/components/aw-page-layout.md) 组织页头与正文，按 [布局蓝图](project/index.html#/layout) 选择列表、详情、表单、向导或仪表盘。列表可在正文组合 `AWTableRegion`，机构树与独立业务模块由页面组装。
+登录后的业务页面使用 `AWPageLayout` 组织页头与正文。机构树与结果区使用 `AWTreeListLayout`，页面显式选择对应的平板预设。新增与编辑类异步弹窗可使用 `AWFormModal`。[页面布局](docs/components/aw-page-layout.md) · [布局蓝图](project/index.html#/layout) · [异步表单弹窗](docs/components/aw-form-modal.md)
 
 ## Ant Design v6 落地边界
 
