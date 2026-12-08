@@ -505,6 +505,26 @@
     },
     "companionPatterns": ["semantic-cells", "overflow-text", "organization-scope", "form-dialog", "export", "query-restoration"]
   },
+  "awOrganizationTree": {
+    "sidebar": "AWOrgTree",
+    "field": "AWOrgTreeSelect",
+    "specification": "docs/components/aw-org-tree.md",
+    "desktopColumnWidth": 240,
+    "mobileDrawerMaxWidthBreakpoint": 768,
+    "longName": "middle-ellipsis-with-full-name",
+    "scopeOwner": "calling-page",
+    "searchTriggersListQuery": false,
+    "fieldPresentation": {
+      "defaultSearch": "full-display-name",
+      "initialExpansion": "all-loaded-branches",
+      "guideLines": "branches-without-leaf-icons",
+      "popupWidth": "match-field-capped-by-viewport",
+      "popupScroll": "native-internal",
+      "feedback": ["loading", "empty", "no-match"],
+      "failureOwner": "calling-page",
+      "presetAndClearOwner": "calling-page"
+    }
+  },
   "awCards": {
     "specification": "docs/components/aw-card.md",
     "components": ["AWCard", "AWCardGrid", "AWCardHeader", "AWCardFooter", "AWCardIcon", "AWCardFacts"],

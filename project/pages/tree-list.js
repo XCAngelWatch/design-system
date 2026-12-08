@@ -6,14 +6,15 @@
   <p class="section-eyebrow"><span data-i18n="tree-list:text.001">页面蓝图 · TreeListLayout</span></p>
   <h2><span data-i18n="tree-list:text.002">树列表 TreeListLayout</span></h2>
   <p class="lede"><span data-i18n="tree-list:text.003">左侧 240px 机构树 / 资源树（可折叠），右侧承载列表或详情。TMS 中频率最高的层级布局——设备分组、权限管理、告警规则均沿用。</span></p>
-  <p class="lede"><span data-i18n="tree-list:orgNames">机构树名称保持单行，超长时中间省略并可查看全名；页头不显示机构数量角标。各页面与机构下拉选择器共用名称展示规则。</span></p>
+  <p class="lede"><span data-i18n="tree-list:orgNames">机构树名称保持单行，超长时中间省略并可查看全名。页头省去机构数量角标。页面机构树与机构下拉共用名称展示规则。</span></p>
+  <p class="lede"><span data-i18n="tree-list:orgLayout">AWOrgTree 填满桌面机构栏位，呈现一层卡片。768px 及以下从「选择机构」打开单标题抽屉。设备台账的「数据范围」留在结果筛选区，关闭抽屉后仍可切换。</span></p>
   <div class="frame">
     <div class="frame-head"><span data-i18n="tree-list:text.004">📐 TreeListLayout · 设备分组</span></div>
     <div class="frame-body" style="padding:0">
 <div class="treelist-mock">
   <div class="left">
     <div class="ttl"><span data-i18n="tree-list:text.005">机构树</span></div>
-    <div style="padding:0 10px 10px"><input class="input" style="height:28px;font-size:12px" placeholder="搜索…" data-i18n-placeholder="tree-list:text.006" /></div>
+    <div style="padding:0 10px 10px"><input class="input" style="height:28px;font-size:12px" placeholder="搜索机构" data-i18n-placeholder="tree-list:text.006" aria-label="搜索机构" data-i18n-aria-label="tree-list:text.006" /></div>
     <div class="tnode expanded" style="padding:5px 10px"><div class="caret">›</div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13"/></svg><span class="lbl"><span data-i18n="tree-list:text.007">AngelWatch 集团</span></span><span class="count">12,486</span></div>
     <div class="tnode expanded depth-1"><div class="caret">›</div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-6 9 6v12H3z"/></svg><span class="lbl"><span data-i18n="tree-list:text.008">华东大区</span></span><span class="count">5,284</span></div>
     <div class="tnode expanded depth-2 selected"><div class="caret">›</div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="10" r="3"/><path d="M12 22s8-7 8-13a8 8 0 1 0-16 0c0 6 8 13 8 13z"/></svg><span class="lbl"><span data-i18n="tree-list:text.009">上海</span></span><span class="count">2,401</span></div>
@@ -45,7 +46,7 @@
   </div>
   <div class="subsection" data-component-contract>
     <h3><span data-i18n="common:component.contract">组件契约</span></h3>
-    <div class="blueprint-notes"><span><a href="#/tree-comp">Tree</a></span><span><a href="#/table">Table</a></span><span><a href="#/row-actions">RowActions</a></span><span><a href="#/empty-state">Empty</a></span><span><a href="#/loading-levels">Loading</a></span></div>
+    <div class="blueprint-notes"><span><a href="#/tree-comp">AWOrgTree</a></span><span><a href="#/table">Table</a></span><span><a href="#/row-actions">RowActions</a></span><span><a href="#/empty-state">Empty</a></span><span><a href="#/loading-levels">Loading</a></span></div>
   </div>
   <div class="subsection">
     <h3><span data-i18n="tree-list:conflict.title">批量分配与冲突 · Assignment Conflict</span></h3>

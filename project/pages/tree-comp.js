@@ -5,6 +5,8 @@
   <p class="section-eyebrow"><span data-i18n="tree-comp:text.001">通用组件 · 树</span></p>
   <h2 role="heading" aria-level="1"><span data-i18n="tree-comp:text.002">树 Tree</span></h2>
   <p class="lede"><span data-i18n="tree-comp:text.003">承载层级关系——机构树（集团 → 大区 → 城市 → 营业厅）、设备分组、权限菜单。支持搜索、多选、半选状态。</span></p>
+  <p class="lede"><span data-i18n="tree-comp:orgEntry">TMS 页面机构侧栏使用 AWOrgTree，表单、筛选区和向导中的机构下拉使用 AWOrgTreeSelect。页面提供授权机构、初始选中和业务回调，树内搜索只更新树的展示。</span></p>
+  <p class="lede"><span data-i18n="tree-comp:orgSelect">机构下拉默认可搜索完整名称。选项就绪后展开各分支并保留层级线。弹层与字段同宽并限制在视口内，列表过长时在弹层内滚动。加载、无可选机构和无匹配结果分别提示，预选值与清除行为由业务配置。</span></p>
   <style>
     #tree-comp .tnode:not(.selected) .count { color: var(--aw-text-2); }
     #tree-comp .tree-empty .te-s { color: var(--aw-text-3); }

@@ -311,6 +311,29 @@ if (contract.awTable?.interactionSpecification !== 'docs/components/aw-table-int
     contract.awTable.accessibility.scrollFocusWhen !== 'actual-overflow') {
   errors.push('AWTable: documented reuse, request ownership, context isolation, and interaction boundaries required');
 }
+const orgTree = contract.awOrganizationTree;
+if (!same(orgTree, {
+  sidebar: 'AWOrgTree',
+  field: 'AWOrgTreeSelect',
+  specification: 'docs/components/aw-org-tree.md',
+  desktopColumnWidth: 240,
+  mobileDrawerMaxWidthBreakpoint: canonicalBreakpoints.md,
+  longName: 'middle-ellipsis-with-full-name',
+  scopeOwner: 'calling-page',
+  searchTriggersListQuery: false,
+  fieldPresentation: {
+    defaultSearch: 'full-display-name',
+    initialExpansion: 'all-loaded-branches',
+    guideLines: 'branches-without-leaf-icons',
+    popupWidth: 'match-field-capped-by-viewport',
+    popupScroll: 'native-internal',
+    feedback: ['loading', 'empty', 'no-match'],
+    failureOwner: 'calling-page',
+    presetAndClearOwner: 'calling-page'
+  }
+}) || !fs.existsSync(path.join(root, orgTree.specification))) {
+  errors.push('AWOrgTree: component entry points, layout, long-name presentation or scope ownership drifted');
+}
 const cards = contract.awCards;
 if (cards?.specification !== 'docs/components/aw-card.md' ||
     !fs.existsSync(path.join(root, cards.specification)) ||
