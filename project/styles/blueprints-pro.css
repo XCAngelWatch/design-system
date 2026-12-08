@@ -601,7 +601,7 @@
 }
 
 .list-blueprint-filter-field .input,
-.list-blueprint-filters .aw-table-filter-submit-actions .btn {
+.list-blueprint-filters .aw-table-filter-submit-actions > span.btn {
   min-height: var(--aw-filter-control-height);
 }
 
