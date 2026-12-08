@@ -139,51 +139,9 @@
     </div>
   </div>
 
-  <div class="surface" style="margin-top:24px">
-    <h3 class="card-title"><span data-i18n="ota-page:text.064">视图切换 · 表格 / 卡片</span></h3>
-    <p style="font-size:13px;color:var(--aw-text-3);margin:0 0 14px"><span data-i18n="ota-page:text.065">工具栏右侧</span> <code>☰ ⊞</code> <span data-i18n="ota-page:text.066">切换视图模式。卡片视图把每条 OTA 包渲染为带封面 + 元数据的卡(适合现场调研一眼扫过几十条版本),用户偏好持久化到 localStorage。</span></p>
-    <div class="ota-card-grid">
-      <div class="ota-card">
-        <div class="oc-cover"><span class="oc-version">v3.5.0</span><span class="status-dot is-processing" style="margin-top:6px"><span data-i18n="ota-page:text.067">审核中</span></span></div>
-        <div class="oc-body">
-          <strong><span data-i18n="ota-page:text.068">v3.5.0 灰度包</span></strong>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.069">基线</span></span><code>v3.4.2</code></div>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.070">机型</span></span>AW-Pro 5</div>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.071">大小</span></span>245 MB</div>
-          <div class="oc-foot"><button class="inline-action"><span data-i18n="ota-page:text.072">详情</span></button><button class="inline-action danger"><span data-i18n="ota-page:text.073">撤回</span></button></div>
-        </div>
-      </div>
-      <div class="ota-card">
-        <div class="oc-cover oc-success"><span class="oc-version">v3.4.2</span><span class="status-dot is-success" style="margin-top:6px"><span data-i18n="ota-page:text.074">已上架</span></span></div>
-        <div class="oc-body">
-          <strong><span data-i18n="ota-page:text.075">v3.4.2 全量包</span></strong>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.076">基线</span></span><code>v3.4.1</code></div>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.077">机型</span></span>AW-Pro 5 / 7</div>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.078">大小</span></span>198 MB</div>
-          <div class="oc-foot"><button class="inline-action"><span data-i18n="ota-page:text.079">详情</span></button><button class="inline-action"><span data-i18n="ota-page:text.080">推送</span></button></div>
-        </div>
-      </div>
-      <div class="ota-card">
-        <div class="oc-cover oc-warn"><span class="oc-version">v3.5.0</span><span class="status-dot is-processing" style="margin-top:6px"><span data-i18n="ota-page:text.081">定期上架</span></span></div>
-        <div class="oc-body">
-          <strong><span data-i18n="ota-page:text.082">v3.5.0 定期上架包</span></strong>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.083">基线</span></span><code>v3.4.2</code></div>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.084">机型</span></span>AW-Pro 5</div>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.085">大小</span></span>245 MB</div>
-          <div class="oc-foot"><button class="inline-action"><span data-i18n="ota-page:text.086">详情</span></button><button class="inline-action"><span data-i18n="ota-page:text.087">编辑</span></button></div>
-        </div>
-      </div>
-      <div class="ota-card">
-        <div class="oc-cover oc-danger"><span class="oc-version">v3.4.0</span><span class="status-dot is-error" style="margin-top:6px"><span data-i18n="ota-page:text.088">已拒绝</span></span></div>
-        <div class="oc-body">
-          <strong><span data-i18n="ota-page:text.089">v3.4.0 回滚包</span></strong>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.090">基线</span></span><code>v3.4.1</code></div>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.091">机型</span></span>AW-Pro 7</div>
-          <div class="oc-row"><span class="oc-l"><span data-i18n="ota-page:text.092">大小</span></span>195 MB</div>
-          <div class="oc-foot"><button class="inline-action"><span data-i18n="ota-page:text.093">详情</span></button><button class="inline-action"><span data-i18n="ota-page:text.094">重新提交</span></button></div>
-        </div>
-      </div>
-    </div>
+  <div class="subsection">
+    <h3 data-i18n="ota-page:text.064">视图切换 · 表格 / 卡片</h3>
+    <p><span data-i18n="ota-page:text.066">在结果工具栏右侧切换表格与目录卡片。固件页面用 URL 的 view 参数恢复视图，切换保留当前筛选、排序与页码，不重新读取数据。</span> <a href="#/data-cards" data-i18n="ota-page:text.065">查看卡片与切换示例</a></p>
   </div>
   <div class="subsection">
     <h3><span data-i18n="ota-page:preflight.title">推送前检查 · Preflight</span></h3>
@@ -200,7 +158,7 @@
 
   <div class="subsection" data-component-contract>
     <h3><span data-i18n="common:component.contract">组件契约</span></h3>
-    <div class="blueprint-notes"><span><a href="#/table">Table</a></span><span><a href="#/data-cards">DataCard</a></span><span><a href="#/upload">Upload</a></span><span><a href="#/progress">Progress</a></span><span><a href="#/feedback">Feedback</a></span></div>
+    <div class="blueprint-notes"><span><a href="#/table">Table</a></span><span><a href="#/data-cards">AWCard</a></span><span><a href="#/upload">Upload</a></span><span><a href="#/progress">Progress</a></span><span><a href="#/feedback">Feedback</a></span></div>
     <div class="blueprint-notes" data-page-dependency><span><a href="#/push-page">PushPage</a></span></div>
   </div>
 </section>

@@ -311,6 +311,25 @@ if (contract.awTable?.interactionSpecification !== 'docs/components/aw-table-int
     contract.awTable.accessibility.scrollFocusWhen !== 'actual-overflow') {
   errors.push('AWTable: documented reuse, request ownership, context isolation, and interaction boundaries required');
 }
+const cards = contract.awCards;
+if (cards?.specification !== 'docs/components/aw-card.md' ||
+    !fs.existsSync(path.join(root, cards.specification)) ||
+    !same(cards.components, ['AWCard', 'AWCardGrid', 'AWCardHeader', 'AWCardFooter', 'AWCardIcon', 'AWCardFacts']) ||
+    cards.defaultVariant !== 'catalog' || !same(cards.variants, ['catalog', 'inspection']) ||
+    !same(cards.grid, { preferredTrackWidth: 280, gap: 16, fixedCardHeight: false }) ||
+    !same(cards.statusStrip, { variant: 'inspection', height: 4, tones: ['success', 'neutral'], textStatusRequired: true }) ||
+    !same(cards.viewSwitcher, {
+      name: 'AWViewSwitcher',
+      engine: 'antd-native-segmented',
+      values: ['table', 'card'],
+      controlled: true,
+      placement: 'results-toolbar-right',
+      preserves: ['query', 'page', 'pageSize', 'selection', 'keyboardFocus'],
+      extraReads: 0,
+      preferenceOwner: 'calling-page'
+    })) {
+  errors.push('AWCard: variants, responsive grid, semantic status, or controlled view-switch contract drifted');
+}
 if (!same(contract.pageHeader.backNavigation, {
   presentation: 'arrow-left-and-text',
   requiredFor: ['nested-detail', 'form', 'immersive-flow'],

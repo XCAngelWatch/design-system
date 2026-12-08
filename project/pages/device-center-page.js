@@ -98,7 +98,7 @@
 
   <div class="subsection" data-component-contract>
     <h3><span data-i18n="device-center-page:text.108">组件契约</span></h3>
-    <div class="blueprint-notes"><span><a href="#/table">Table</a><span data-i18n="device-center-page:text.109">：设备列表和软件信息</span></span><span><a href="#/data-cards">DataCard</a><span data-i18n="device-center-page:text.110">：Android 终端卡片视图</span></span><span><a href="#/drawer">Drawer</a><span data-i18n="device-center-page:text.111">：编辑与远程控制</span></span><span><a href="#/status-matrix">Status Matrix</a><span data-i18n="device-center-page:text.112">：设备状态规则</span></span></div>
+    <div class="blueprint-notes"><span><a href="#/table">Table</a><span data-i18n="device-center-page:text.109">：设备列表和软件信息</span></span><span><a href="#/data-cards">AWCard</a><span data-i18n="device-center-page:text.110">：Android 终端卡片视图</span></span><span><a href="#/drawer">Drawer</a><span data-i18n="device-center-page:text.111">：编辑与远程控制</span></span><span><a href="#/status-matrix">Status Matrix</a><span data-i18n="device-center-page:text.112">：设备状态规则</span></span></div>
   </div>
 </section>
 </div>

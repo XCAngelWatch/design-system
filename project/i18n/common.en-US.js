@@ -40,7 +40,7 @@
     'route.toast': 'Message & Notification',
     'route.skeleton': 'Skeleton',
     'route.status-matrix': 'Device Status Matrix',
-    'route.data-cards': 'Device Data Card',
+    'route.data-cards': 'Business Cards and View Switching',
     'route.row-actions': 'Row Actions',
     'route.charts': 'Charts',
     'route.cascader': 'Cascader and Transfer',

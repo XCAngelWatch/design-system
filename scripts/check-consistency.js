@@ -490,7 +490,15 @@ const userPagerBlock = (readPage('user-mgmt-page').match(/<div class="lp-pager">
 if (/<div class="pager"/.test(userPagerBlock)) {
   errors.push('user-mgmt-page: one-page result sets must hide pagination controls');
 }
-if (!/<button\b[^>]*disabled/.test(readPage('data-cards'))) errors.push('data-cards: unavailable actions must use native disabled buttons');
+const cards = readPage('data-cards');
+for (const token of [
+  'role="radiogroup" aria-label="显示方式" data-i18n-aria-label="data-cards:switch.label"',
+  'type="radio" name="aw-card-view" value="table"',
+  'type="radio" name="aw-card-view" value="card" checked',
+  'data-aw-card="catalog"', 'data-aw-card="inspection"', 'data-aw-card-status="success"', 'data-aw-card-status="neutral"'
+]) {
+  if (!cards.includes(token)) errors.push('data-cards: missing accessible view switch or card variant example ' + token);
+}
 for (const option of readPage('wizard-page').matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/g)) {
   if (/\bcheck radio\b/.test(option[1]) && /type="checkbox"/.test(option[2])) {
     errors.push('wizard-page: mutually exclusive scheduling choices must use radio inputs');

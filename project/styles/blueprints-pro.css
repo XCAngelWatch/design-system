@@ -318,9 +318,7 @@
     border-bottom: 1px solid var(--aw-border-3);
   }
 
-  .datacard-grid,
-  .loading-row,
-  .ota-card-grid {
+  .loading-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -382,9 +380,7 @@
     padding: 20px 16px;
   }
 
-  .datacard-grid,
   .loading-row,
-  .ota-card-grid,
   .user-role-grid {
     grid-template-columns: minmax(0, 1fr);
   }

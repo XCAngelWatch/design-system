@@ -97,7 +97,7 @@
 
   <div class="subsection" data-component-contract>
     <h3><span data-i18n="market-page:text.096">组件契约</span></h3>
-    <div class="blueprint-notes"><span><a href="#/table">Table</a><span data-i18n="market-page:text.097">：列表和安装明细</span></span><span><a href="#/data-cards">DataCard</a><span data-i18n="market-page:text.098">：应用卡片视图</span></span><span><a href="#/feedback">Feedback</a><span data-i18n="market-page:text.099">：审核和上下架确认</span></span><span><a href="#/upload">Upload</a><span data-i18n="market-page:text.100">：版本包上传</span></span><span><a href="#/drawer">Drawer</a><span data-i18n="market-page:versionLogs.contract">：版本操作记录</span></span></div>
+    <div class="blueprint-notes"><span><a href="#/table">Table</a><span data-i18n="market-page:text.097">：列表和安装明细</span></span><span><a href="#/data-cards">AWCard</a><span data-i18n="market-page:text.098">：应用卡片视图</span></span><span><a href="#/feedback">Feedback</a><span data-i18n="market-page:text.099">：审核和上下架确认</span></span><span><a href="#/upload">Upload</a><span data-i18n="market-page:text.100">：版本包上传</span></span><span><a href="#/drawer">Drawer</a><span data-i18n="market-page:versionLogs.contract">：版本操作记录</span></span></div>
   </div>
 </section>
 </div>

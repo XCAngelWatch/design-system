@@ -50,7 +50,7 @@ const axe = process.env.AXE_SCRIPT || require.resolve('axe-core/axe.min.js');
           if (!visible(button) || !button.textContent.trim() || button.closest('[hidden]')) continue;
           if (button.scrollWidth > button.clientWidth + 3) issues.push({kind:'button-overflow',text:button.textContent.trim(),w:button.clientWidth,sw:button.scrollWidth});
         }
-        for (const row of document.querySelectorAll('.datacard .ra-row')) {
+        for (const row of document.querySelectorAll('.aw-card-reference-footer, .datacard .ra-row')) {
           if (visible(row) && row.scrollWidth > row.clientWidth + 1) issues.push({kind:'card-actions-overflow',text:row.textContent.trim()});
         }
         for (const status of document.querySelectorAll('.status-dot')) {

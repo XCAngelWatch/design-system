@@ -48,7 +48,7 @@
     ['toast',                 '消息与通知',                         '通用组件'],
     ['skeleton',              '骨架屏 Skeleton',                  '通用组件'],
     ['status-matrix',         '终端状态矩阵',                        '业务模式'],
-    ['data-cards',            '设备卡片 DataCard',                 '业务模式'],
+    ['data-cards',            '业务卡片与视图切换',                 '业务模式'],
     ['row-actions',           '行操作 RowActions',                '业务模式'],
     ['charts',                '数据图表 Charts',                   '业务模式'],
     ['cascader',              '级联与穿梭',                         '业务模式'],

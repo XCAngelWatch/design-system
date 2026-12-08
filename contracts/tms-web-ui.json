@@ -504,5 +504,32 @@
       "focusReturnPolicy": "valid-trigger-or-neighbor-without-stealing-focus"
     },
     "companionPatterns": ["semantic-cells", "overflow-text", "organization-scope", "form-dialog", "export", "query-restoration"]
+  },
+  "awCards": {
+    "specification": "docs/components/aw-card.md",
+    "components": ["AWCard", "AWCardGrid", "AWCardHeader", "AWCardFooter", "AWCardIcon", "AWCardFacts"],
+    "defaultVariant": "catalog",
+    "variants": ["catalog", "inspection"],
+    "grid": {
+      "preferredTrackWidth": 280,
+      "gap": 16,
+      "fixedCardHeight": false
+    },
+    "statusStrip": {
+      "variant": "inspection",
+      "height": 4,
+      "tones": ["success", "neutral"],
+      "textStatusRequired": true
+    },
+    "viewSwitcher": {
+      "name": "AWViewSwitcher",
+      "engine": "antd-native-segmented",
+      "values": ["table", "card"],
+      "controlled": true,
+      "placement": "results-toolbar-right",
+      "preserves": ["query", "page", "pageSize", "selection", "keyboardFocus"],
+      "extraReads": 0,
+      "preferenceOwner": "calling-page"
+    }
   }
 }
