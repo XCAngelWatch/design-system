@@ -79,6 +79,35 @@
   padding: 4px 8px;
   color: var(--aw-text-3);
 }
+.org-scope-demo-sidebar {
+  width: min(100%, 240px);
+  border: 1px solid var(--aw-border-2);
+  border-radius: var(--aw-radius);
+  background: var(--aw-bg-elevated);
+}
+.org-scope-demo-header {
+  padding: 10px 12px;
+  border-block-end: 1px solid var(--aw-border-2);
+  border-radius: var(--aw-radius) var(--aw-radius) 0 0;
+  background: var(--aw-fill-1);
+  font-weight: 600;
+}
+.org-scope-demo-sidebar-body,
+.org-scope-demo-field {
+  display: grid;
+  gap: 8px;
+}
+.org-scope-demo-sidebar-body { padding: 10px; }
+.org-scope-demo-field { gap: 4px; }
+.org-scope-demo-label { color: var(--aw-text-2); font-size: 12px; }
+.org-scope-demo-sidebar .org-scope-demo-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.org-scope-demo-sidebar .org-scope-demo-modes button { overflow-wrap: anywhere; text-align: center; }
+.org-scope-demo-sidebar .org-scope-demo-modes button[aria-pressed="true"]:enabled { font-weight: 600; }
+.org-scope-demo-sidebar button:enabled:hover:not([aria-pressed="true"]):not([aria-current="true"]) {
+  color: var(--aw-text-1);
+  background: var(--aw-fill-1);
+}
+.org-scope-demo-sidebar .input { width: 100%; }
 
 .tree-comp {
   width: 100%;

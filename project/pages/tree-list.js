@@ -7,7 +7,8 @@
   <h2><span data-i18n="tree-list:text.002">树列表 TreeListLayout</span></h2>
   <p class="lede"><span data-i18n="tree-list:text.003">左侧 240px 机构树 / 资源树（可折叠），右侧承载列表或详情。TMS 中频率最高的层级布局——设备分组、权限管理、告警规则均沿用。</span></p>
   <p class="lede"><span data-i18n="tree-list:orgNames">机构树名称保持单行，超长时中间省略并可查看全名。页头省去机构数量角标。页面机构树与机构下拉共用名称展示规则。</span></p>
-  <p class="lede"><span data-i18n="tree-list:orgLayout">AWOrgTree 填满桌面机构栏位，呈现一层卡片。768px 及以下从「选择机构」打开单标题抽屉。设备台账的「数据范围」留在结果筛选区，关闭抽屉后仍可切换。</span></p>
+  <p class="lede"><span data-i18n="tree-list:orgLayout">AWOrgTree 填满桌面机构栏位，呈现一层卡片。768px 及以下从机构选择入口打开单标题抽屉。</span></p>
+  <p class="lede"><span data-i18n="tree-list:ledgerScope">设备台账把「数据范围」放在机构搜索框上方。桌面操作即时生效。窄屏在同一抽屉选择机构和范围，点「应用范围」一起生效，页头入口显示当前结果范围。</span></p>
   <div class="frame">
     <div class="frame-head"><span data-i18n="tree-list:text.004">📐 TreeListLayout · 设备分组</span></div>
     <div class="frame-body" style="padding:0">

@@ -3,9 +3,10 @@
   'use strict';
 
   function mount(slot) {
-    var demo = slot.querySelector('[data-org-scope-demo]');
-    if (!demo) return;
+    slot.querySelectorAll('[data-org-scope-demo]').forEach(mountDemo);
+  }
 
+  function mountDemo(demo) {
     var trigger = demo.querySelector('[data-org-scope-trigger]');
     var summary = demo.querySelector('[data-org-scope-summary]');
     var summaryMode = demo.querySelector('[data-org-scope-summary-mode]');
@@ -18,8 +19,10 @@
 
     function update() {
       var all = selectedOrg === orgs[0];
-      summary.textContent = selectedOrg.textContent;
-      summaryMode.textContent = all ? '' : selectedMode.textContent;
+      if (summary) {
+        summary.textContent = selectedOrg.textContent;
+        summaryMode.textContent = all ? '' : selectedMode.textContent;
+      }
       orgs.forEach(function (option) {
         if (option === selectedOrg) option.setAttribute('aria-current', 'true');
         else option.removeAttribute('aria-current');
@@ -54,7 +57,7 @@
       if (option.hasAttribute('data-org-scope-org')) selectedOrg = option;
       else selectedMode = option;
       update();
-      close();
+      if (trigger) close();
     });
 
     demo.addEventListener('toggle', function () {

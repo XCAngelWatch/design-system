@@ -3,7 +3,8 @@
   'use strict';
   root.__AW_I18N__.register('en-US', 'tree-list', {
     "orgNames": "Keep organization names on one line, truncate long names in the middle and make the full name available. Omit organization-count badges from the header. Use the same name presentation in all pages and organization dropdowns.",
-    "orgLayout": "AWOrgTree fills the desktop organization column as a single card. At 768px and below, Select Organization opens a drawer with one title. The device list keeps Data Scope visible in the results filters when the drawer is closed.",
+    "orgLayout": "AWOrgTree fills the desktop organization column as a single card. At 768px and below, the organization selection control opens a drawer with one title.",
+    "ledgerScope": "The device list places Data Scope above the organization search field. On desktop, each change applies immediately. On smaller screens, choose the organization and scope in the same drawer, then select Apply Scope. The header control shows the applied scope.",
     "text.001": "Page Blueprints · TreeListLayout",
     "text.002": "Tree List Layout",
     "text.003": "The left side is a 240px organization or resource tree (collapsible), and the right side hosts a list or detail view. This is the most frequent hierarchy layout in TMS, used by device groups, permission management, and alert rules.",

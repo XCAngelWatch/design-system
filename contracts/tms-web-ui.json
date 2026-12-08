@@ -573,6 +573,17 @@
       "validChange": "single-atomic-event-and-close",
       "noQueryFor": ["search", "expand", "dismiss", "same-value"],
       "explicitFilters": "atomic-draft-update-existing-search-submits"
+    },
+    "sidebarScope": {
+      "modeControl": "AWOrgScopeMode",
+      "valueKeys": ["deptId", "dataScopeType"],
+      "position": "before-search",
+      "allAuthorized": true,
+      "modeRequiresOrganization": true,
+      "desktopApply": "immediate",
+      "mobileApply": "explicit",
+      "mobileTriggerSummary": true,
+      "preservesOtherConsumers": true
     }
   },
   "awCards": {

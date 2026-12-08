@@ -341,6 +341,17 @@ if (!same(orgTree, {
     validChange: 'single-atomic-event-and-close',
     noQueryFor: ['search', 'expand', 'dismiss', 'same-value'],
     explicitFilters: 'atomic-draft-update-existing-search-submits'
+  },
+  sidebarScope: {
+    modeControl: 'AWOrgScopeMode',
+    valueKeys: ['deptId', 'dataScopeType'],
+    position: 'before-search',
+    allAuthorized: true,
+    modeRequiresOrganization: true,
+    desktopApply: 'immediate',
+    mobileApply: 'explicit',
+    mobileTriggerSummary: true,
+    preservesOtherConsumers: true
   }
 }) || !fs.existsSync(path.join(root, orgTree.specification))) {
   errors.push('AWOrgTree: component entry points, layout, long-name presentation or scope ownership drifted');

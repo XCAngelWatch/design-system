@@ -2,13 +2,17 @@
 (function (root) {
   'use strict';
   root.__AW_I18N__.register('en-US', 'tree-comp', {
-    "orgEntry": "Use AWOrgTree for TMS page sidebars and AWOrgTreeSelect for fields that select organization IDs. Use AWOrgScopePicker for both organization and scope when the API supports including sub-organizations and restricting to the selected organization.",
+    "orgEntry": "Use AWOrgTree for TMS page sidebars and AWOrgTreeSelect for fields that select organization IDs. Use AWOrgScopePicker when a separate popup allows selecting both the organization and its scope.",
     "orgSelect": "Organization dropdowns search full names by default and show guide lines, with branches expanded when options first become available. The popup matches the field width within the viewport and scrolls internally when needed. Loading, no available options, and no matches have distinct feedback. The calling page controls preset values and clearing.",
+    "scopeSidebarTitle": "Organization Sidebar · AWOrgTree",
+    "scopeSidebarRule": "The device list groups organization selection and data scope together. Selecting All Accessible Organizations disables the scope control. Selecting a specific organization restores the most recent setting.",
+    "scopeTree": "Organization tree",
+    "scopeAllAccessible": "All accessible organizations",
     "scopeTitle": "Organization Scope · AWOrgScopePicker",
     "scopeRule": "Choose the organization or its scope in the same popup. Choosing an option closes the popup. All organizations keeps the last scope setting. Immediate filters apply the scope when selected. Filters with a Search button apply it at submission.",
     "scopeAll": "All organizations",
     "scopeMode": "Data scope",
-    "scopeChildren": "Include sub-organizations",
+    "scopeChildren": "Include sub-orgs",
     "scopeCurrent": "Current level only",
     "scopeSearch": "Search organizations",
     "scopeEmpty": "No matches",
