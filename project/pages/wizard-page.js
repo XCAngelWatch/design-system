@@ -5,7 +5,8 @@
 <section class="section" id="wizard-page">
   <p class="section-eyebrow"><span data-i18n="wizard-page:text.001">页面蓝图 · WizardPage</span></p>
   <h2><span data-i18n="wizard-page:text.002">向导页 WizardPage</span></h2>
-  <p class="lede"><span data-i18n="wizard-page:text.003">顶部返回入口与 Steps 进度 → 中部内容 → 底部上一步 / 下一步。返回用于离开向导，上一步仅切换步骤。用于 OTA 推送、批量导入、复杂配置。每步都可保存草稿，避免长流程中断丢失。</span></p>
+  <p class="lede"><span data-i18n="wizard-page:text.003">顶部返回入口与 Steps 进度 → 中部内容 → 底部上一步 / 下一步。返回用于离开向导，上一步仅切换步骤。用于 OTA 推送、批量导入、复杂配置。按业务提供草稿或离开提示。</span></p>
+  <p class="lede"><span data-i18n="wizard-page:sharedWizardContract">AWWizardSteps 和 AWWizardFooter 由页面提供当前步骤和操作。各向导沿用已有的校验、提交、估算、草稿和离开规则。</span></p>
   <div class="frame">
     <div class="frame-head"><span data-i18n="wizard-page:text.004">📐 WizardPage · OTA 推送向导</span></div>
     <div class="frame-body" style="padding:0">

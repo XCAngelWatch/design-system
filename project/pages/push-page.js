@@ -5,6 +5,7 @@
   <p class="section-eyebrow"><span data-i18n="push-page:text.001">页面蓝图 · 推送任务</span></p>
   <h2><span data-i18n="push-page:text.002">推送任务 PushPage</span></h2>
   <p class="lede"><span data-i18n="push-page:text.003">推送任务页记录每个推送批次的时间、方式、目标设备和结果统计。成功、失败、部分成功都要给出可执行的下一步。</span></p>
+  <p class="lede"><span data-i18n="push-page:executionSummaryContract">AWTaskExecutionSummary 展示业务已计算的状态和数量。切换状态由页面执行一次查询。普通推送可以只提供状态筛选。</span></p>
 
   <div class="surface" style="padding:0;overflow:hidden">
     <!-- 工具栏 + 搜索 -->

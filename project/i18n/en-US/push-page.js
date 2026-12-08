@@ -103,6 +103,7 @@
     "target.orgs": "Organization Scope",
     "target.orgsValidation": "State whether sub-organizations are included and validate data permissions",
     "target.orgsSummary": "Organization path, scope, and estimated device count",
-    "target.rule": "Retry summaries must distinguish retryable failures, expired, terminated, and unauthorized devices. Terminated devices are never retryable."
+    "target.rule": "Retry summaries must distinguish retryable failures, expired, terminated, and unauthorized devices. Terminated devices are never retryable.",
+    "executionSummaryContract": "AWTaskExecutionSummary displays statuses and counts calculated by the page. The page runs one query when the status changes. General push tasks can show status filters only."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

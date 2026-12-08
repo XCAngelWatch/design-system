@@ -5,6 +5,7 @@
   <p class="section-eyebrow"><span data-i18n="drawer:text.001">通用组件 · 抽屉</span></p>
   <h2><span data-i18n="drawer:text.002">抽屉 Drawer</span></h2>
   <p class="lede"><span data-i18n="drawer:text.003">右侧滑入抽屉仅用于需要保留列表上下文的快速详情与轻量编辑。</span><strong><span data-i18n="drawer:text.004">它不是 Modal 或完整页面的默认替代</span></strong><span data-i18n="drawer:text.005">；复杂创建、跨步骤流程和高风险确认继续使用页面或 Modal。默认 480px 宽。</span></p>
+  <p class="lede"><span data-i18n="drawer:menuPermissionContract">AWPermissionDrawer 用于角色和机构的菜单权限。抽屉最宽 520px，窄屏保留总计 32px 边距。只读权限树仍可展开。</span></p>
   <div class="drawer-stage">
     <div class="drawer-demo">
 <div class="head"><h3><span data-i18n="drawer:text.006">编辑设备 · 终端-上海-001</span></h3><button class="dialog-close" aria-label="关闭" data-i18n-aria-label="common:close">×</button></div>

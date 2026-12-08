@@ -110,6 +110,7 @@
     "versionLogs.signDetail": "APK signature validation succeeded",
     "versionLogs.businessPattern": "Version Operation Logs",
     "versionLogs.businessContent": "Version context, operation time, operator, action, and detail",
-    "versionLogs.businessCloseRule": "Read-only; allow Esc or mask click to close, then restore focus to the version name."
+    "versionLogs.businessCloseRule": "Read-only; allow Esc or mask click to close, then restore focus to the version name.",
+    "menuPermissionContract": "AWPermissionDrawer displays role and organization menu permissions. It is at most 520px wide and leaves 32px of total margin on narrow screens. Read-only trees can still expand."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

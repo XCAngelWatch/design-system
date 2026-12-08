@@ -419,6 +419,26 @@ if (!same(contract.asyncFormModal, {
 }) || !fs.existsSync(path.join(root, contract.asyncFormModal.specification))) {
   errors.push('asyncFormModal: expected confirm, pending dismissal, short-screen and instance contracts');
 }
+if (!same(contract.taskWorkflow, {
+  specification: 'docs/components/aw-task-workflow.md',
+  components: ['AWTaskExecutionSummary', 'AWWizardSteps', 'AWWizardFooter'],
+  summaryVariants: ['counts', 'status-only'],
+  countOwner: 'consumer',
+  wizardStateOwner: 'consumer',
+  preserveConsumerSubmit: true
+}) || !fs.existsSync(path.join(root, contract.taskWorkflow.specification))) {
+  errors.push('taskWorkflow: expected shared summary and wizard with consumer state and counts');
+}
+if (!same(contract.permissionDrawer, {
+  specification: 'docs/components/aw-permission-drawer.md',
+  component: 'AWPermissionDrawer',
+  maxWidthPx: 520,
+  viewportMarginTotalPx: 32,
+  readOnlyTreeCanExpand: true,
+  scope: 'menu-permissions'
+}) || !fs.existsSync(path.join(root, contract.permissionDrawer.specification))) {
+  errors.push('permissionDrawer: expected menu-only scope, responsive width and read-only expansion');
+}
 if (!same(contract.feedback.providerOrder, ['ConfigProvider', 'App']) ||
     contract.feedback.api !== 'App.useApp()' || contract.feedback.staticApiAllowed ||
     contract.feedback.notification.placement !== 'topRight' ||

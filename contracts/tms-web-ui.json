@@ -277,6 +277,22 @@
     "prefill": "untouched-fields-in-current-instance",
     "focusReturn": "trigger-or-page-fallback"
   },
+  "taskWorkflow": {
+    "specification": "docs/components/aw-task-workflow.md",
+    "components": ["AWTaskExecutionSummary", "AWWizardSteps", "AWWizardFooter"],
+    "summaryVariants": ["counts", "status-only"],
+    "countOwner": "consumer",
+    "wizardStateOwner": "consumer",
+    "preserveConsumerSubmit": true
+  },
+  "permissionDrawer": {
+    "specification": "docs/components/aw-permission-drawer.md",
+    "component": "AWPermissionDrawer",
+    "maxWidthPx": 520,
+    "viewportMarginTotalPx": 32,
+    "readOnlyTreeCanExpand": true,
+    "scope": "menu-permissions"
+  },
   "feedback": {
     "providerOrder": ["ConfigProvider", "App"],
     "api": "App.useApp()",
@@ -296,7 +312,12 @@
       }
     }
   },
-  "decisionRecords": ["docs/decisions/specs/2026-10-21-detail-return-header-alignment.md", "docs/decisions/specs/2026-10-21-aw-table.md"],
+  "decisionRecords": [
+    "docs/decisions/specs/2026-10-21-detail-return-header-alignment.md",
+    "docs/decisions/specs/2026-10-21-aw-table.md",
+    "docs/decisions/specs/2026-12-08-aw-tree-list-and-form-modal.md",
+    "docs/decisions/specs/2026-12-08-aw-task-workflow-and-permission-drawer.md"
+  ],
   "awTable": {
     "name": "AWTable",
     "specification": "docs/components/aw-table.md",
