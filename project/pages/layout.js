@@ -119,11 +119,11 @@
     · <b><span data-i18n="layout:t053">组件内</span></b><span data-i18n="layout:t054">：4 / 8 — 图标↔文字、Tag 内边距</span><br/>
     · <b><span data-i18n="layout:t055">组件间（同组）</span></b><span data-i18n="layout:t056">：12 / 16 — 表单行、按钮组、卡片内 section</span><br/>
     · <b><span data-i18n="layout:t057">模块间</span></b><span data-i18n="layout:t058">：24 / 32 — 卡片之间、详情页 sections 之间</span><br/>
-    · <b><span data-i18n="layout:t059">页面级</span></b><span data-i18n="layout:t060">：48 / 64 — 主标题上下、页脚距离</span>
+    · <b><span data-i18n="layout:t059">大区块</span></b><span data-i18n="layout:t060">：48 / 64 — 宽松版面的大区块和页脚间距。管理台页头到首块正文由 PageHeader 管理，默认 20px，紧凑态 12px。</span>
   </div>
 
   <div class="section-subtitle" style="margin-top:32px"><span data-i18n="layout:t061">Page Layouts · 5 种核心骨架</span></div>
-  <p style="font-size:13px;color:var(--aw-text-2);margin:0 0 12px"><span data-i18n="layout:t062">所有业务页面只能用以下 5 种骨架之一。每种都已固化导航、标题、操作区、内容区的位置，禁止业务方自创布局。</span></p>
+  <p style="font-size:13px;color:var(--aw-text-2);margin:0 0 12px"><span data-i18n="layout:t062">登录后的业务页面共用 AWPageLayout 组织页头和正文。AWPageBody 为正文区块提供 16px 常规间距和 24px 模块间距。页面依以下五类组织内容，机构树属于正文组合。短屏沿用 Shell 的紧凑内容区，具体区域可按可用宽度换行。</span></p>
   <div class="page-skeletons">
     <div class="page-sk">
 <div class="sk-thumb">
@@ -138,7 +138,7 @@
 <div class="sk-foot">
   <div class="sk-name">List Page</div>
   <div class="sk-en"><span data-i18n="layout:t063">列表页</span></div>
-  <div class="sk-when"><span data-i18n="layout:t064">面包屑 + 标题 + 筛选 + 工具栏 + 表格 + 分页。最常用。</span></div>
+  <div class="sk-when"><span data-i18n="layout:t064">顶栏面包屑 → 页头 → AWTableRegion 筛选、工具栏、结果及分页。结果可为表格或卡片。</span></div>
 </div>
     </div>
     <div class="page-sk">

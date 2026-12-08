@@ -336,6 +336,16 @@ if (!same(contract.pageHeader.backNavigation, {
     contract.pageHeader.listPageSticky || contract.pageHeader.compactAfterScrollPx !== 60) {
   errors.push('pageHeader: back navigation/subtitle/danger/sticky contract drifted');
 }
+if (!same(contract.pageLayout, {
+  specification: 'docs/components/aw-page-layout.md',
+  components: ['AWPageLayout', 'AWPageBody'],
+  pageTypes: ['list', 'detail', 'form', 'wizard', 'dashboard'],
+  headerToBody: { owner: 'PageHeader', standard: 20, compact: 12 },
+  bodySpacing: { standard: 16, sections: 24 },
+  shellOwnsContentInsetsAndPageScroll: true
+}) || !fs.existsSync(path.join(root, contract.pageLayout.specification))) {
+  errors.push('pageLayout: expected shared shell, page header spacing and body variants');
+}
 if (!same(contract.feedback.providerOrder, ['ConfigProvider', 'App']) ||
     contract.feedback.api !== 'App.useApp()' || contract.feedback.staticApiAllowed ||
     contract.feedback.notification.placement !== 'topRight' ||
