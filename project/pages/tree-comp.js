@@ -5,7 +5,7 @@
   <p class="section-eyebrow"><span data-i18n="tree-comp:text.001">通用组件 · 树</span></p>
   <h2 role="heading" aria-level="1"><span data-i18n="tree-comp:text.002">树 Tree</span></h2>
   <p class="lede"><span data-i18n="tree-comp:text.003">承载层级关系——机构树（集团 → 大区 → 城市 → 营业厅）、设备分组、权限菜单。支持搜索、多选、半选状态。</span></p>
-  <p class="lede"><span data-i18n="tree-comp:orgEntry">TMS 页面机构侧栏使用 AWOrgTree，表单、筛选区和向导中的机构下拉使用 AWOrgTreeSelect。页面提供授权机构、初始选中和业务回调，树内搜索只更新树的展示。</span></p>
+  <p class="lede"><span data-i18n="tree-comp:orgEntry">TMS 页面机构侧栏使用 AWOrgTree，只选择机构 ID 的字段使用 AWOrgTreeSelect。接口同时支持含子机构和仅当前级时，使用 AWOrgScopePicker 选择机构与范围。</span></p>
   <p class="lede"><span data-i18n="tree-comp:orgSelect">机构下拉默认可搜索完整名称。选项就绪后展开各分支并保留层级线。弹层与字段同宽并限制在视口内，列表过长时在弹层内滚动。加载、无可选机构和无匹配结果分别提示，预选值与清除行为由业务配置。</span></p>
   <style>
     #tree-comp .tnode:not(.selected) .count { color: var(--aw-text-2); }
@@ -14,6 +14,31 @@
     #tree-comp .tnode.dragging .info-mini,
     #tree-comp .tnode.drop-into .info-mini { color: var(--aw-text-2); }
   </style>
+
+  <div class="subsection">
+    <h3><span data-i18n="tree-comp:scopeTitle">机构范围 AWOrgScopePicker</span></h3>
+    <p class="lede"><span data-i18n="tree-comp:scopeRule">在同一弹层切换范围和机构。选择一项即关闭，全部机构保留上次的范围模式。即时筛选应用所选范围，显式筛选由搜索按钮提交。</span></p>
+    <div class="surface">
+      <details class="org-scope-demo" data-org-scope-demo>
+        <summary class="org-scope-demo-trigger" data-org-scope-trigger>
+          <span data-org-scope-summary data-i18n="tree-comp:scopeAll">全部机构</span><span data-org-scope-summary-mode></span>
+        </summary>
+        <div class="org-scope-demo-popup">
+          <div class="org-scope-demo-modes" role="group" aria-label="数据范围" data-i18n-aria-label="tree-comp:scopeMode">
+            <button type="button" data-org-scope-mode="2" aria-pressed="true" disabled><span data-i18n="tree-comp:scopeChildren">含子机构</span></button>
+            <button type="button" data-org-scope-mode="3" aria-pressed="false" disabled><span data-i18n="tree-comp:scopeCurrent">仅当前级</span></button>
+          </div>
+          <input class="input" type="search" data-org-scope-search placeholder="搜索机构" aria-label="搜索机构" data-i18n-placeholder="tree-comp:scopeSearch" data-i18n-aria-label="tree-comp:scopeSearch" />
+          <div class="org-scope-demo-options">
+            <button type="button" data-org-scope-org="all" aria-current="true"><span data-i18n="tree-comp:scopeAll">全部机构</span></button>
+            <button type="button" data-org-scope-org="region"><span data-i18n="tree-comp:text.006">华东大区</span></button>
+            <button type="button" data-org-scope-org="city" data-org-scope-child="region"><span data-i18n="tree-comp:text.007">上海</span></button>
+            <p data-org-scope-empty hidden><span data-i18n="tree-comp:scopeEmpty">无匹配结果</span></p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
 
   <div class="surface">
     <div class="row" style="gap:32px;align-items:flex-start">

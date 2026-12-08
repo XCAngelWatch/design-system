@@ -2492,6 +2492,7 @@
     if (window.AWTableDemo) window.AWTableDemo.mount(slot);
     if (window.AWTableFiltersDemo) window.AWTableFiltersDemo.mountExamples(slot);
     if (window.AWTableGuide) window.AWTableGuide.mount(slot);
+    if (window.AWOrgScopeDemo) window.AWOrgScopeDemo.mount(slot);
     scheduleTableLayout(slot);
     slot.setAttribute('aria-busy', 'false');
     if (options.preserveScroll) {

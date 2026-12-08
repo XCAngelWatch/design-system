@@ -2,8 +2,16 @@
 (function (root) {
   'use strict';
   root.__AW_I18N__.register('en-US', 'tree-comp', {
-    "orgEntry": "Use AWOrgTree for TMS page sidebars and AWOrgTreeSelect for organization fields in forms, filters, and wizards. The page supplies authorized organizations, the initial selection, and business callbacks. Searching the tree only changes the tree display.",
+    "orgEntry": "Use AWOrgTree for TMS page sidebars and AWOrgTreeSelect for fields that select organization IDs. Use AWOrgScopePicker for both organization and scope when the API supports including sub-organizations and restricting to the selected organization.",
     "orgSelect": "Organization dropdowns search full names by default and show guide lines, with branches expanded when options first become available. The popup matches the field width within the viewport and scrolls internally when needed. Loading, no available options, and no matches have distinct feedback. The calling page controls preset values and clearing.",
+    "scopeTitle": "Organization Scope · AWOrgScopePicker",
+    "scopeRule": "Choose the organization or its scope in the same popup. Choosing an option closes the popup. All organizations keeps the last scope setting. Immediate filters apply the scope when selected. Filters with a Search button apply it at submission.",
+    "scopeAll": "All organizations",
+    "scopeMode": "Data scope",
+    "scopeChildren": "Include sub-organizations",
+    "scopeCurrent": "Current level only",
+    "scopeSearch": "Search organizations",
+    "scopeEmpty": "No matches",
     "orgName": "Keep organization names on one line. Truncate long names in the middle, preserving both ends, and reveal the full name on hover, keyboard focus or click. Apply this to sidebar trees and organization dropdowns. Search, selection values and accessible names always retain the full name.",
     "orgCount": "Do not show an organization-count badge in an organization selector header, and hide repetitive decorative node icons. Preserve expansion, selection, loading, search highlighting and permission locks; name presentation must not change data scope. Use text-color tokens for selected and highlighted labels to keep both themes readable.",
     "text.001": "Common Components · Tree",

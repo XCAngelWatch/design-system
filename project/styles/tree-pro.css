@@ -4,6 +4,82 @@
    ============================================================ */
 
 /* 搜索命中高亮 */
+.org-scope-demo {
+  position: relative;
+  width: min(100%, 340px);
+}
+.org-scope-demo-trigger,
+.org-scope-demo-popup {
+  border: 1px solid var(--aw-border-2);
+  border-radius: var(--aw-radius);
+  background: var(--aw-bg-elevated);
+  color: var(--aw-text-1);
+}
+.org-scope-demo-trigger {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.org-scope-demo-trigger [data-org-scope-summary-mode]:not(:empty) {
+  margin-inline-start: 8px;
+  color: var(--aw-text-3);
+}
+.org-scope-demo-popup {
+  display: grid;
+  gap: 8px;
+  margin-block-start: 4px;
+  padding: 8px;
+}
+.org-scope-demo-popup .input {
+  width: 100%;
+}
+.org-scope-demo-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--aw-radius-sm);
+  background: var(--aw-fill-2);
+}
+.org-scope-demo button {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--aw-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.org-scope-demo-modes button:disabled {
+  color: var(--aw-text-3);
+  cursor: default;
+}
+.org-scope-demo button:enabled:hover,
+.org-scope-demo button[aria-pressed="true"]:enabled,
+.org-scope-demo button[aria-current="true"] {
+  background: var(--aw-primary-bg);
+  color: var(--aw-primary-text);
+}
+.org-scope-demo :is(summary, button, input):focus-visible {
+  outline: 2px solid var(--aw-primary);
+  outline-offset: 2px;
+}
+.org-scope-demo-options {
+  display: grid;
+  max-height: 220px;
+  overflow: auto;
+}
+.org-scope-demo-options [data-org-scope-child] {
+  margin-inline-start: 12px;
+  border-inline-start: 1px solid var(--aw-border-2);
+}
+.org-scope-demo-options p {
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--aw-text-3);
+}
+
 .tree-comp {
   width: 100%;
   max-width: 380px;

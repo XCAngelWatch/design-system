@@ -330,6 +330,17 @@ if (!same(orgTree, {
     feedback: ['loading', 'empty', 'no-match'],
     failureOwner: 'calling-page',
     presetAndClearOwner: 'calling-page'
+  },
+  scopePicker: {
+    name: 'AWOrgScopePicker',
+    modeControl: 'AWOrgScopeMode',
+    popupOrder: ['scope-mode', 'organization-tree'],
+    selection: 'one-organization-or-all-authorized',
+    allKeepsMode: true,
+    modeDisabledForAll: true,
+    validChange: 'single-atomic-event-and-close',
+    noQueryFor: ['search', 'expand', 'dismiss', 'same-value'],
+    explicitFilters: 'atomic-draft-update-existing-search-submits'
   }
 }) || !fs.existsSync(path.join(root, orgTree.specification))) {
   errors.push('AWOrgTree: component entry points, layout, long-name presentation or scope ownership drifted');
