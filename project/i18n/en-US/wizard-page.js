@@ -30,6 +30,6 @@
     "text.026": "Cancel",
     "text.027": "Next ->",
     "navigation.back": "Back",
-    "sharedWizardContract": "The page supplies the current step and actions to AWWizardSteps and AWWizardFooter. Each wizard keeps its existing validation, submission, estimation, draft, and exit behavior."
+    "sharedWizardContract": "The page supplies the current step and actions to AWWizardSteps and AWWizardFooter; sticky footers remain visible across desktop and mobile so primary actions never fall below short laptop viewports. Each wizard keeps its existing validation, submission, estimation, draft, and exit behavior."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

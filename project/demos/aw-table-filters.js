@@ -43,16 +43,43 @@
   }
   // Keep both groups on one bounded, equal-width grid. Legacy flex values do not
   // change column proportions; only an explicit span makes a field wider.
-  function planLayout(fields, width) {
+  function planLayout(fields, width, options) {
     var gap = 16;
+    var defaultMin = options && Number.isFinite(options.minColumnWidth) && options.minColumnWidth > 0 ? options.minColumnWidth : 184;
+    var layoutMode = options && options.layout || 'stacked';
+    var actionWidth = options && Number.isFinite(options.inlineActionWidth) ? options.inlineActionWidth : 240;
+    var hasAdvanced = fields.some(function (field) { return Boolean(field.advanced); });
+    var hasFull = fields.some(function (field) { return field.layout && field.layout.span === 'full'; });
+    var basicSpan = fields.filter(function (field) { return !field.advanced; }).reduce(function (sum, field) {
+      return sum + (field.layout && field.layout.span === 'full' ? 0 : field.layout && field.layout.span || 1);
+    }, 0);
     var requested = Math.max(1, Math.max.apply(null, [false, true].map(function (advanced) {
       return fields.filter(function (field) { return Boolean(field.advanced) === advanced; }).reduce(function (sum, field) {
         return sum + (field.layout && field.layout.span === 'full' ? 0 : field.layout && field.layout.span || 1);
       }, 0);
     })));
+    var wantInline = layoutMode === 'inline' || (layoutMode === 'auto' && !hasAdvanced && !hasFull && basicSpan > 0 && basicSpan <= 3);
+    if (wantInline && width > 575) {
+      var inlineMin = defaultMin, inlineSpans = {};
+      fields.forEach(function (field) {
+        var layout = field.layout || {};
+        var span = Math.min(basicSpan, layout.span || 1);
+        inlineSpans[field.id] = span;
+        if (Number.isFinite(layout.minWidth) && layout.minWidth > 0) inlineMin = Math.max(inlineMin, (layout.minWidth - gap * (span - 1)) / span);
+      });
+      if (basicSpan * inlineMin + basicSpan * gap + actionWidth <= width) {
+        var inlineTrack = Math.max(inlineMin, Math.min(Math.max(320, inlineMin), (width - actionWidth - basicSpan * gap) / basicSpan));
+        return {
+          columns: basicSpan,
+          spans: inlineSpans,
+          inline: true,
+          template: 'repeat(' + basicSpan + ', minmax(0, ' + inlineTrack + 'px)) minmax(max-content, 1fr)'
+        };
+      }
+    }
     var maximum = width <= 575 ? 1 : Math.min(4, requested);
     for (var columns = maximum; columns >= 1; columns -= 1) {
-      var spans = {}, minimum = 224;
+      var spans = {}, minimum = defaultMin;
       fields.forEach(function (field) {
         var layout = field.layout || {};
         var span = layout.span === 'full' ? columns : Math.min(columns, layout.span || 1);
@@ -61,7 +88,7 @@
       });
       if (columns === 1 || columns * minimum + gap * (columns - 1) <= width) {
         var trackWidth = Math.max(0, Math.min(Math.max(320, minimum), (width - gap * (columns - 1)) / columns));
-        return { columns: columns, spans: spans, template: width <= 575 ? 'minmax(0, 1fr)' : 'repeat(' + columns + ', minmax(0, ' + trackWidth + 'px))' };
+        return { columns: columns, spans: spans, inline: false, template: width <= 575 ? 'minmax(0, 1fr)' : 'repeat(' + columns + ', minmax(0, ' + trackWidth + 'px))' };
       }
     }
   }

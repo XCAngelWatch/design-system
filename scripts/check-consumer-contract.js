@@ -99,8 +99,12 @@ for (const forbidden of ['<ResolutionGuard', '不支持手机', '请使用桌面
 }
 if (contract.density.smallControlHeight !== 24 || contract.density.compactControlHeight !== 28 ||
     contract.density.defaultControlHeight !== 32 || contract.density.largeControlHeight !== 40 ||
+    !same(contract.density.tableRowPaddingBlock, { compact: 5, middle: 9, comfortable: 13 }) ||
+    contract.density.userSwitchEntry !== 'shell-user-menu' ||
+    contract.density.shortViewportMaxHeightPx !== 800 ||
+    contract.density.shortViewportInitialDefault !== 'compact' ||
     !contract.density.compactRule.includes('must not be implemented by Ant Design compactAlgorithm')) {
-  errors.push('density: expected small/compact/default/large = 24/28/32/40');
+  errors.push('density: expected small/compact/default/large = 24/28/32/40 with table padding and short-viewport defaults');
 }
 if (contract.pagination.defaultPageSize !== 20 ||
     !same(contract.pagination.pageSizeOptions, [20, 50, 100, 200])) {
@@ -249,8 +253,11 @@ if (contract.awTable?.filters?.name !== 'AWTableFilters' || !contract.awTable.fi
     !same(contract.awTable.filters.structure, ['primary-fields', 'advanced-fields', 'divider', 'applied-count-left-expand-reset-submit-right']) ||
     contract.awTable.filters.visibleTitle !== false ||
     contract.awTable.filters.accessibleName !== 'localized-title' ||
-    contract.awTable.filters.activeCountPlacement !== 'footer-left' ||
-    contract.awTable.filters.actionsPlacement !== 'footer-right' ||
+    !same(contract.awTable.filters.layoutModes, ['auto', 'inline', 'stacked']) ||
+    contract.awTable.filters.defaultLayoutMode !== 'auto' ||
+    contract.awTable.filters.inlineMaxBasicSpan !== 3 ||
+    contract.awTable.filters.activeCountPlacement !== 'footer-left-or-inline-end' ||
+    contract.awTable.filters.actionsPlacement !== 'footer-right-or-inline-end' ||
     !same(contract.awTable.filters.actionOrder, ['expand', 'reset', 'submit']) ||
     contract.awTable.filters.narrowFooter !== 'count-left-actions-wrap-right-reset-submit-together' ||
     contract.awTable.filters.zeroCountVisible !== true ||
@@ -258,7 +265,7 @@ if (contract.awTable?.filters?.name !== 'AWTableFilters' || !contract.awTable.fi
     contract.awTable.filters.fieldGap !== 16 ||
     contract.awTable.filters.sharedColumnTracks !== 'primary-and-advanced' ||
     contract.awTable.filters.columnTrackSizing !== 'equal-width-start-aligned' ||
-    contract.awTable.filters.columnTrackMinWidth !== 224 ||
+    contract.awTable.filters.columnTrackMinWidth !== 184 ||
     contract.awTable.filters.columnTrackMaxWidth !== 320 ||
     contract.awTable.filters.maxColumns !== 4 ||
     contract.awTable.filters.columnCount !== 'both-groups-span-demand-within-container' ||
@@ -271,6 +278,7 @@ if (contract.awTable?.filters?.name !== 'AWTableFilters' || !contract.awTable.fi
     !same(contract.awTable.filters.compositionExamples, ['standard', 'context', 'compact']) ||
     contract.awTable.filters.contextScope !== 'business-adapter' ||
     contract.awTable.filters.controlHeight !== 32 ||
+    contract.awTable.filters.controlHeightFollowsDensity !== true ||
     contract.awTable.filters.touchTargetMinHeight !== 44 ||
     !same(contract.awTable.filters.touchTargetWhen, ['coarse-pointer', 'container-max-575px']) ||
     contract.awTable.filters.defaultSubmitMode !== 'explicit' ||
@@ -393,7 +401,10 @@ if (!same(contract.pageHeader.backNavigation, {
   visibleWhenMobile: true,
   visibleDuring: ['loading', 'empty', 'error', 'forbidden']
 }) || contract.pageHeader.freeTextSubtitle || !contract.pageHeader.keyFieldsOnly ||
-    contract.pageHeader.maxPrimaryActions !== 1 || contract.pageHeader.dangerActionsAllowed ||
+    contract.pageHeader.maxPrimaryActions !== 1 ||
+    contract.pageHeader.structuredActionsProp !== 'actions' ||
+    !same(contract.pageHeader.actionOrder, ['secondary', 'primary']) ||
+    contract.pageHeader.dangerActionsAllowed ||
     !same(contract.pageHeader.dangerActionsPlacement, ['separated-overflow-menu', 'danger-zone']) ||
     contract.pageHeader.collapseActionsFrom !== 4 ||
     !same(contract.pageHeader.longPageSticky, ['detail', 'form', 'dashboard']) ||
@@ -407,16 +418,19 @@ if (!same(contract.pageLayout, {
   headerToBody: { owner: 'PageHeader', standard: 20, compact: 12 },
   bodySpacing: { standard: 16, sections: 24 },
   shellOwnsContentInsetsAndPageScroll: true,
+  widths: ['full', 'form'],
+  formMaxWidthPx: 1120,
   treeList: {
     desktopSidebarWidthPx: 240,
     compactSidebarWidthPx: 200,
     collapseAtPx: { tablet: 992, mobile: 768 },
     orgDrawerAtMostPx: 768,
     mainTrack: 'minmax(0, 1fr)',
-    preservePagePreset: true
+    preservePagePreset: true,
+    collapsibleDesktop: true
   }
 }) || !fs.existsSync(path.join(root, contract.pageLayout.specification))) {
-  errors.push('pageLayout: expected shared shell, page header spacing, body and tree-list variants');
+  errors.push('pageLayout: expected shared shell, page header spacing, body, form width and tree-list variants');
 }
 if (!same(contract.asyncFormModal, {
   specification: 'docs/components/aw-form-modal.md',
@@ -426,19 +440,30 @@ if (!same(contract.asyncFormModal, {
   viewportMarginTotalPx: 32,
   scrollArea: 'body',
   prefill: 'untouched-fields-in-current-instance',
-  focusReturn: 'trigger-or-page-fallback'
+  focusReturn: 'trigger-or-page-fallback',
+  slots: ['intro', 'afterForm'],
+  columns: [1, 2]
 }) || !fs.existsSync(path.join(root, contract.asyncFormModal.specification))) {
-  errors.push('asyncFormModal: expected confirm, pending dismissal, short-screen and instance contracts');
+  errors.push('asyncFormModal: expected confirm, pending dismissal, short-screen, slot and column contracts');
 }
 if (!same(contract.taskWorkflow, {
   specification: 'docs/components/aw-task-workflow.md',
   components: ['AWTaskExecutionSummary', 'AWWizardSteps', 'AWWizardFooter'],
   summaryVariants: ['counts', 'status-only'],
+  sharedExecutionSummaryStyles: true,
+  stickyFooterAcrossDesktopAndMobile: true,
   countOwner: 'consumer',
   wizardStateOwner: 'consumer',
   preserveConsumerSubmit: true
 }) || !fs.existsSync(path.join(root, contract.taskWorkflow.specification))) {
-  errors.push('taskWorkflow: expected shared summary and wizard with consumer state and counts');
+  errors.push('taskWorkflow: expected shared summary styles, sticky wizard footer and consumer state');
+}
+if (!same(contract.detailAndFormPrimitives, {
+  components: ['AWDescriptions', 'AWDetailSection', 'AWFormSection', 'AWSummaryGrid'],
+  copyableIdentifiers: true,
+  sectionHeadingLevel: 2
+})) {
+  errors.push('detailAndFormPrimitives: expected shared detail/form section and copyable descriptions primitives');
 }
 if (!same(contract.permissionDrawer, {
   specification: 'docs/components/aw-permission-drawer.md',

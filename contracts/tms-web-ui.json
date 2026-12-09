@@ -134,6 +134,14 @@
     "compactControlHeight": 28,
     "defaultControlHeight": 32,
     "largeControlHeight": 40,
+    "tableRowPaddingBlock": {
+      "compact": 5,
+      "middle": 9,
+      "comfortable": 13
+    },
+    "userSwitchEntry": "shell-user-menu",
+    "shortViewportMaxHeightPx": 800,
+    "shortViewportInitialDefault": "compact",
     "compactRule": "Compact is an application density and must not be implemented by Ant Design compactAlgorithm."
   },
   "pagination": {
@@ -237,6 +245,8 @@
     "freeTextSubtitle": false,
     "keyFieldsOnly": true,
     "maxPrimaryActions": 1,
+    "structuredActionsProp": "actions",
+    "actionOrder": ["secondary", "primary"],
     "dangerActionsAllowed": false,
     "dangerActionsPlacement": ["separated-overflow-menu", "danger-zone"],
     "collapseActionsFrom": 4,
@@ -258,13 +268,16 @@
       "sections": 24
     },
     "shellOwnsContentInsetsAndPageScroll": true,
+    "widths": ["full", "form"],
+    "formMaxWidthPx": 1120,
     "treeList": {
       "desktopSidebarWidthPx": 240,
       "compactSidebarWidthPx": 200,
       "collapseAtPx": { "tablet": 992, "mobile": 768 },
       "orgDrawerAtMostPx": 768,
       "mainTrack": "minmax(0, 1fr)",
-      "preservePagePreset": true
+      "preservePagePreset": true,
+      "collapsibleDesktop": true
     }
   },
   "asyncFormModal": {
@@ -275,15 +288,24 @@
     "viewportMarginTotalPx": 32,
     "scrollArea": "body",
     "prefill": "untouched-fields-in-current-instance",
-    "focusReturn": "trigger-or-page-fallback"
+    "focusReturn": "trigger-or-page-fallback",
+    "slots": ["intro", "afterForm"],
+    "columns": [1, 2]
   },
   "taskWorkflow": {
     "specification": "docs/components/aw-task-workflow.md",
     "components": ["AWTaskExecutionSummary", "AWWizardSteps", "AWWizardFooter"],
     "summaryVariants": ["counts", "status-only"],
+    "sharedExecutionSummaryStyles": true,
+    "stickyFooterAcrossDesktopAndMobile": true,
     "countOwner": "consumer",
     "wizardStateOwner": "consumer",
     "preserveConsumerSubmit": true
+  },
+  "detailAndFormPrimitives": {
+    "components": ["AWDescriptions", "AWDetailSection", "AWFormSection", "AWSummaryGrid"],
+    "copyableIdentifiers": true,
+    "sectionHeadingLevel": 2
   },
   "permissionDrawer": {
     "specification": "docs/components/aw-permission-drawer.md",
@@ -316,7 +338,8 @@
     "docs/decisions/specs/2026-10-21-detail-return-header-alignment.md",
     "docs/decisions/specs/2026-10-21-aw-table.md",
     "docs/decisions/specs/2026-12-08-aw-tree-list-and-form-modal.md",
-    "docs/decisions/specs/2026-12-08-aw-task-workflow-and-permission-drawer.md"
+    "docs/decisions/specs/2026-12-08-aw-task-workflow-and-permission-drawer.md",
+    "docs/decisions/specs/2026-12-08-laptop-layout-and-visual-unification.md"
   ],
   "awTable": {
     "name": "AWTable",
@@ -371,8 +394,11 @@
       "structure": ["primary-fields", "advanced-fields", "divider", "applied-count-left-expand-reset-submit-right"],
       "visibleTitle": false,
       "accessibleName": "localized-title",
-      "activeCountPlacement": "footer-left",
-      "actionsPlacement": "footer-right",
+      "layoutModes": ["auto", "inline", "stacked"],
+      "defaultLayoutMode": "auto",
+      "inlineMaxBasicSpan": 3,
+      "activeCountPlacement": "footer-left-or-inline-end",
+      "actionsPlacement": "footer-right-or-inline-end",
       "actionOrder": ["expand", "reset", "submit"],
       "narrowFooter": "count-left-actions-wrap-right-reset-submit-together",
       "zeroCountVisible": true,
@@ -401,7 +427,7 @@
       "fieldGap": 16,
       "sharedColumnTracks": "primary-and-advanced",
       "columnTrackSizing": "equal-width-start-aligned",
-      "columnTrackMinWidth": 224,
+      "columnTrackMinWidth": 184,
       "columnTrackMaxWidth": 320,
       "maxColumns": 4,
       "columnCount": "both-groups-span-demand-within-container",
@@ -414,6 +440,7 @@
       "compositionExamples": ["standard", "context", "compact"],
       "contextScope": "business-adapter",
       "controlHeight": 32,
+      "controlHeightFollowsDensity": true,
       "touchTargetMinHeight": 44,
       "touchTargetWhen": ["coarse-pointer", "container-max-575px"],
       "businessIcons": false,

@@ -64,7 +64,7 @@
     "t060": ": 48 / 64 for generous sections and footer spacing. In the admin app, PageHeader owns the space before the first body section: 20px by default and 12px when compact.",
     "t061": "Page Layouts · 5 core skeletons",
     "t062": "Signed-in business pages share AWPageLayout for the header and body. AWPageBody provides 16px between standard groups and 24px between sections. Organize content in one of the five types below and place organization trees within the body. The Shell provides compact insets for short viewports, and content can reflow to fit its available width.",
-    "treeListContract": "Use AWTreeListLayout for an organization tree and its results. The desktop sidebar is 240px wide. Keep each page's stacked or two-column layout on tablets. At 768px and below, use the organization drawer.",
+    "treeListContract": "Use AWTreeListLayout for an organization tree and its results. The desktop sidebar defaults to 240px and can collapse to free space for wide tables; keep each page's stacked or two-column layout on tablets, and use the organization drawer at 768px and below. Forms and wizards can use AWPageLayout's 1120px form width preset while keeping sticky headers aligned.",
     "t063": "List page",
     "t064": "Top-bar breadcrumbs, then the page header, then AWTableRegion with filters, a toolbar, results, and pagination. Results can be a table or cards.",
     "t065": "Details page",

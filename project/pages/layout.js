@@ -124,7 +124,7 @@
 
   <div class="section-subtitle" style="margin-top:32px"><span data-i18n="layout:t061">Page Layouts · 5 种核心骨架</span></div>
   <p style="font-size:13px;color:var(--aw-text-2);margin:0 0 12px"><span data-i18n="layout:t062">登录后的业务页面共用 AWPageLayout 组织页头和正文。AWPageBody 为正文区块提供 16px 常规间距和 24px 模块间距。页面依以下五类组织内容，机构树属于正文组合。短屏沿用 Shell 的紧凑内容区，具体区域可按可用宽度换行。</span></p>
-  <p style="font-size:13px;color:var(--aw-text-2);margin:0 0 12px"><span data-i18n="layout:treeListContract">机构树与结果区使用 AWTreeListLayout。桌面为 240px 机构栏，平板沿用页面的上下排列或双栏预设。768px 及以下改用机构抽屉。</span></p>
+  <p style="font-size:13px;color:var(--aw-text-2);margin:0 0 12px"><span data-i18n="layout:treeListContract">机构树与结果区使用 AWTreeListLayout。桌面默认 240px 机构栏且支持收起以释放宽表空间，平板沿用页面的上下排列或双栏预设，768px 及以下改用机构抽屉；表单与向导可用 AWPageLayout 的 1120px 表单宽度预设并保持吸顶页头对齐。</span></p>
   <div class="page-skeletons">
     <div class="page-sk">
 <div class="sk-thumb">

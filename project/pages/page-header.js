@@ -111,7 +111,7 @@
 
   <div class="subsection">
     <h3><span data-i18n="page-header:text.085">动作排列规则</span></h3>
-    <p style="font-size:13px;color:var(--aw-text-2);max-width:720px;line-height:1.7;margin:0 0 12px"><span data-i18n="page-header:text.086">从左到右：次操作 → 中性操作 → 主操作。最右一定是 Primary。≥ 4 个动作必须折叠到 </span><span class="mono" data-i18n="page-header:text.113">操作 ▾</span><span data-i18n="page-header:text.087"> 下拉。破坏性动作（删除 / 解绑 / 重启）不在页头直接平铺，进入“更多”中分隔置底的危险分组或独立危险区；均需一次 Modal 确认。</span></p>
+    <p style="font-size:13px;color:var(--aw-text-2);max-width:720px;line-height:1.7;margin:0 0 12px"><span data-i18n="page-header:text.086">从左到右：次操作 → 中性操作 → 主操作（可通过结构化 actions 属性统一声明并按容器宽度自动收纳）。最右一定是 Primary。≥ 4 个动作必须折叠到 </span><span class="mono" data-i18n="page-header:text.113">操作 ▾</span><span data-i18n="page-header:text.087"> 下拉。破坏性动作（删除 / 解绑 / 重启）不在页头直接平铺，进入“更多”中分隔置底的危险分组或独立危险区；均需一次 Modal 确认。</span></p>
     <div class="demo-grid cols-3">
       <div class="surface">
         <div class="tag-meta" style="margin-bottom:8px" data-i18n="page-header:text.088">2-3 个操作</div>

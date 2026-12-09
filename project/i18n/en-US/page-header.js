@@ -83,7 +83,7 @@
     "text.083": "When not to use sticky:",
     "text.084": "ListPage PageHeader is not sticky because the table has its own sticky header; overlapping both splits the visual hierarchy.",
     "text.085": "Action Arrangement Rules",
-    "text.086": "Left to right: secondary action → neutral action → primary action. The rightmost action is always Primary. Four or more actions must collapse into the ",
+    "text.086": "Left to right: secondary action → neutral action → primary action (declarable through the structured actions prop with automatic width-based overflow). The rightmost action is always Primary. Four or more actions must collapse into the ",
     "text.087": " dropdown. Do not expose destructive actions (delete / unbind / restart) as direct page-header buttons. Keep them after a divider at the bottom of More or in a separate danger zone; both use one modal confirmation.",
     "text.088": "2-3 actions",
     "text.089": "Export",
