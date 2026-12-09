@@ -305,7 +305,7 @@ actionColumnWidth = 32px 单元格横向留白
 - **表头吸顶（`offsetHeader`）**：自动测量视口顶部处于 `sticky` / `fixed` 的语义 `<header>` 高度（例如 60px 应用顶栏与可选吸顶 `PageHeader`）。移动端窄屏若多行堆叠吸顶页头总高度超过视口高度的 40%，自动回退到最顶层主导航顶栏高度，确保表格数据区不被吸顶头挤压。
 - **横向滚动条吸底（`offsetScroll`）**：自动测量视口底部处于 `fixed` 的语义 `<nav>` / `<footer>` 高度（例如 `< 768px` 下的 56px `MobileTabBar`），使吸底横向滚动条始终贴合可视区下沿且不与底部导航重叠。
 - **显式覆盖与关闭**：`layout.scrollY` 有正数值时改用固定高度表体滚动（表头与横向滚动条天然固定在盒模型上下沿），不叠加视口 `sticky`；弹窗内嵌表默认关闭视口 `sticky`；调用方也可传 `layout={{ sticky: false }}` 显式关闭，或传 `layout={{ sticky: { offsetHeader, offsetScroll } }}` 按轴覆盖任一偏移并保留另一轴的自动测量。
-- **层叠隔离与主题 Token**：`AWTable` 根容器设置 `isolation: isolate`，将 AntD 内部根据列数动态计算的 sticky `z-index` 限制在组件独立层叠上下文中，防止吸顶表头或吸底滚动条盖过外壳顶栏（`--aw-z-fixed`）、吸顶页头（`--aw-z-sticky`）或移动端底栏（`--aw-z-overlay`）。吸底滚动条轨道与滑块统一消费 `--aw-bg-elevated`、`--aw-border-2`、`--aw-shadow-1`、`--aw-text-3` 与 `--aw-primary`，在 Light / Dark 双主题下显式对齐，不使用 `darkAlgorithm` 或硬编码颜色。
+- **层叠隔离与主题 Token**：`AWTable` 根容器设置 `isolation: isolate`，将 AntD 内部根据列数动态计算的 sticky `z-index` 限制在组件独立层叠上下文中，防止吸顶表头或吸底滚动条盖过外壳顶栏（`--aw-z-fixed`）、吸顶页头（`--aw-z-sticky`）或移动端底栏（`--aw-z-overlay`）。表格容器、表体单元格（含左右冻结列与空状态占位单元格）及吸底滚动条轨道统一消费 `--aw-bg-elevated`（消除暗色下镶嵌卡片容器内的 `--aw-bg` 双色断层；承载独立卡片的内陷托盘容器统一使用 `--aw-fill-4`），滑块与边框消费 `--aw-border-2`、`--aw-shadow-1`、`--aw-text-3` 与 `--aw-primary`，在 Light / Dark 双主题下显式对齐，不使用 `darkAlgorithm` 或硬编码颜色。
 - **翻页与排序回到表体顶部**：前台翻页、改页大小或排序提交后，`scrollY` 模式将表体容器 `scrollTop` 归零；视口 `sticky` 模式仅在表体首行已滚过吸顶表头下沿时平滑/即时回到吸顶表头正下方首行，不改动当前横向滚动偏移，也不抢夺键盘焦点。
 
 ## 查询、分页与请求契约
@@ -452,18 +452,20 @@ type AWTableLayoutConfig = {
 // hideable?: boolean;
 // identity 默认 false，其余业务列默认 true；首个 identity/无 identity 时首列始终保留。
 
+type AWActionConfirmation = {
+  title: string;
+  description?: ReactNode;
+  confirmLabel: string;
+  cancelLabel: string;
+};
+
 type AWActionDefinition<T> = {
   id: string;
   label: string; // 已本地化纯文字，用于真实测宽与无障碍名称
   primary?: boolean;
   danger?: boolean;
   inlineException?: 'group-membership-removal';
-  confirmation?: (record: T) => {
-    title: string;
-    description?: string;
-    confirmLabel: string;
-    cancelLabel: string;
-  };
+  confirmation?: (record: T) => AWActionConfirmation | null | Promise<AWActionConfirmation | null>;
 };
 
 type AWActionAvailability = {
@@ -504,7 +506,7 @@ type AWMatchingSelection = {
 type AWSelectionValue = AWKeySelection | AWMatchingSelection;
 ```
 
-运行时与类型测试应拒绝重复动作 id、不存在的组合 id、多个主动作和无原因的禁用动作。危险动作必须提供一次确认内容；`inlineException` 仅能用于对应已登记的危险动作，只改变位置、不取消确认。`pending` 由执行管理器按行 key＋动作 id 持有，不由每行另建未协调的 loading。
+运行时与类型测试应拒绝重复动作 id、不存在的组合 id、多个主动作和无原因的禁用动作。危险动作必须提供一次确认内容（可同步返回，或在持有同一行动作防重锁期间执行只读异步预检并在阻断时返回 `null` 中止确认与执行）；`inlineException` 仅能用于对应已登记的危险动作，只改变位置、不取消确认。`pending` 由执行管理器按行 key＋动作 id 持有，不由每行另建未协调的 loading。
 
 `AWTableStatus` 与 rows/total 共同决定展示：`ready` 且 rows 为空时，再根据已应用筛选判断初始空态或无匹配；不是把所有空数组视为成功。未知 total 不展示为 0；有已确认旧结果的刷新阶段沿用明确标记的旧 total。`matching` 选择值只能在调用方同时提供后端适配器时启用，且不能与 key 列表计数混淆。
 

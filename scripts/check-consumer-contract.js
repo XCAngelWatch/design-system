@@ -124,7 +124,8 @@ if (contract.dateTime?.transport !== 'RFC3339-or-ISO-8601-instant' ||
 if (!same(contract.visualPresentation, {
   table: {
     defaultAlign: 'left', numberAlign: 'left', dateTimeAlign: 'left', actionsAlign: 'left',
-    amountAlign: 'right', cellPaddingInline: 16, numericFontVariant: 'tabular-nums'
+    amountAlign: 'right', cellPaddingInline: 16, numericFontVariant: 'tabular-nums',
+    bodySurface: '--aw-bg-elevated', recessedContainerSurface: '--aw-fill-4'
   },
   controls: {
     buttonWhiteSpace: 'nowrap', buttonFlexShrink: 0,
@@ -157,16 +158,19 @@ if (contract.rowActions.table.visiblePrimaryCount !== 1 ||
     !contract.rowActions.singleSafeActionInline || contract.rowActions.dangerInlineDefault ||
     !same(contract.rowActions.dangerInlineExceptions, ['group-membership-removal']) ||
     contract.rowActions.confirmation !== 'single-modal-independent-of-placement' ||
+    contract.rowActions.confirmationPreflight !== 'sync-or-async-nullable-under-action-lock' ||
     !contract.rowActions.menuKeyboardFocus || !contract.rowActions.pendingPreventsRepeat ||
     !contract.rowActions.dangerLast || contract.rowActions.dangerConfirmationDefaultFocus !== 'cancel') {
   errors.push('rowActions: normal max 3, collapse from 4, responsive fit, safe danger placement and one confirmation required');
 }
 if (!contract.decisionRecords?.includes('docs/decisions/specs/2026-10-21-aw-table.md') ||
+    !contract.decisionRecords?.includes('docs/decisions/specs/2026-12-09-aw-table-dark-surface-and-preflight-confirmation.md') ||
     contract.awTable?.name !== 'AWTable' || contract.awTable.engine !== 'antd-native-table' ||
     contract.awTable.actions.normalInlineLimit !== 3 || contract.awTable.actions.collapseFrom !== 4 ||
     contract.awTable.actions.overflowInlineLimit !== 2 ||
     contract.awTable.actions.visibleEntryLimit !== 3 ||
     contract.awTable.actions.moreCountsAsEntry !== true || contract.awTable.actions.businessIcons !== false ||
+    contract.awTable.actions.confirmationPreflight !== 'sync-or-async-nullable-under-action-lock' ||
     !same(contract.awTable.actions.exceptions, ['danger', 'insufficient-container-width']) ||
     contract.awTable.layout.cellPaddingInline !== 16 || contract.awTable.layout.selectionWidth !== 40 ||
     !same(contract.awTable.layout.densityMinRowHeights, [32, 40, 48]) ||

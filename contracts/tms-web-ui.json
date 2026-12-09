@@ -167,7 +167,9 @@
       "actionsAlign": "left",
       "amountAlign": "right",
       "cellPaddingInline": 16,
-      "numericFontVariant": "tabular-nums"
+      "numericFontVariant": "tabular-nums",
+      "bodySurface": "--aw-bg-elevated",
+      "recessedContainerSurface": "--aw-fill-4"
     },
     "controls": {
       "buttonWhiteSpace": "nowrap",
@@ -218,6 +220,7 @@
     "dangerInlineDefault": false,
     "dangerInlineExceptions": ["group-membership-removal"],
     "confirmation": "single-modal-independent-of-placement",
+    "confirmationPreflight": "sync-or-async-nullable-under-action-lock",
     "menuKeyboardFocus": true,
     "pendingPreventsRepeat": true,
     "dangerLast": true,
@@ -339,7 +342,8 @@
     "docs/decisions/specs/2026-10-21-aw-table.md",
     "docs/decisions/specs/2026-12-08-aw-tree-list-and-form-modal.md",
     "docs/decisions/specs/2026-12-08-aw-task-workflow-and-permission-drawer.md",
-    "docs/decisions/specs/2026-12-08-laptop-layout-and-visual-unification.md"
+    "docs/decisions/specs/2026-12-08-laptop-layout-and-visual-unification.md",
+    "docs/decisions/specs/2026-12-09-aw-table-dark-surface-and-preflight-confirmation.md"
   ],
   "awTable": {
     "name": "AWTable",
@@ -461,6 +465,7 @@
       "hiddenCounts": false,
       "disabledCounts": true,
       "executionLock": "context-row-action-confirming-through-execution",
+      "confirmationPreflight": "sync-or-async-nullable-under-action-lock",
       "mutationCompletion": "origin-context-current-applied-query",
       "failureFeedback": "single-owner"
     },
