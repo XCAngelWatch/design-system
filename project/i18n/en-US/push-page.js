@@ -104,6 +104,7 @@
     "target.orgsValidation": "State whether sub-organizations are included and validate data permissions",
     "target.orgsSummary": "Organization path, scope, and estimated device count",
     "target.rule": "Retry summaries must distinguish retryable failures, expired, terminated, and unauthorized devices. Terminated devices are never retryable.",
-    "executionSummaryContract": "AWTaskExecutionSummary displays statuses and counts calculated by the page. The page runs one query when the status changes. General push tasks can show status filters only."
+    "executionSummaryContract": "AWTaskExecutionSummary displays statuses and counts calculated by the page. The page runs one query when the status changes. General push tasks can show status filters only.",
+    "executionDetailsNavigation": "App installation, firmware push, and resource package push details show the execution summary before basic information. Activating the Device Execution Details link moves focus to the details section below the sticky header, preserves the current device filters, sort, and page, and makes no data request."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

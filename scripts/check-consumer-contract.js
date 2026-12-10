@@ -91,6 +91,20 @@ if (contract.breakpoints.strategy !== 'desktop-first-with-narrow-screen-support'
     contract.breakpoints.narrowScreen.table !== 'preserve-primary-columns-and-use-horizontal-scroll') {
   errors.push('breakpoints: desktop-first narrow-screen behavior drifted');
 }
+if (!same(contract.authShell, {
+  component: 'AWAuthShell',
+  shortViewport: {
+    minWidthExclusivePx: 480,
+    maxWidthInclusivePx: 992,
+    maxHeightInclusivePx: 720,
+    routes: ['login', 'forgot-password'],
+    brand: 'compact-and-hide-decoration',
+    primaryActions: 'in-view-for-default-forms',
+    overflow: 'allow-vertical-scroll'
+  }
+})) {
+  errors.push('authShell: expected short-window login and password recovery behavior');
+}
 for (const width of Object.values(canonicalBreakpoints).filter(Boolean)) {
   if (!responsivePage.includes(width + 'px')) errors.push('responsive page: missing canonical width ' + width + 'px');
 }
@@ -202,7 +216,7 @@ if (!contract.decisionRecords?.includes('docs/decisions/specs/2026-10-21-aw-tabl
 }
 if (!same(contract.awTable?.columnSettings, {
   enabled: 'opt-in-visibility-only',
-  api: ['schemaVersion', 'scopeKey'],
+  api: ['schemaVersion', 'scopeKey', 'defaultHiddenIds'],
   entry: 'results-toolbar-right',
   trigger: 'icon-button-with-tooltip',
   triggerSize: 32,
@@ -218,10 +232,11 @@ if (!same(contract.awTable?.columnSettings, {
   requiredColumns: ['first-identity-or-first-business', 'actions'],
   identityHideableDefault: false,
   columnOverride: 'hideable',
-  defaultVisibility: 'all-columns',
+  defaultVisibility: 'configured-hidden-ids-or-all-columns',
+  savedPreference: 'valid-saved-list-including-empty-takes-precedence',
   commit: 'apply-draft-once',
   cancel: 'discard-draft-on-cancel-escape-outside',
-  reset: 'all-columns-in-draft-until-apply',
+  reset: 'configured-default-in-draft-until-apply',
   queryEffect: 'none',
   storage: 'local',
   storagePayload: ['schemaVersion', 'hiddenIds'],
@@ -458,9 +473,16 @@ if (!same(contract.taskWorkflow, {
   stickyFooterAcrossDesktopAndMobile: true,
   countOwner: 'consumer',
   wizardStateOwner: 'consumer',
-  preserveConsumerSubmit: true
+  preserveConsumerSubmit: true,
+  detail: {
+    kinds: ['app-install', 'ota-push', 'resource-package-push'],
+    summaryOrder: 'before-basic-info',
+    detailsDestination: 'device-execution',
+    activate: 'scroll-and-focus-with-sticky-header-clearance',
+    queryEffect: 'none'
+  }
 }) || !fs.existsSync(path.join(root, contract.taskWorkflow.specification))) {
-  errors.push('taskWorkflow: expected shared summary styles, sticky wizard footer and consumer state');
+  errors.push('taskWorkflow: expected summary-first details, focusable execution jump, sticky wizard footer and consumer state');
 }
 if (!same(contract.detailAndFormPrimitives, {
   components: ['AWDescriptions', 'AWDetailSection', 'AWFormSection', 'AWSummaryGrid'],

@@ -16,6 +16,7 @@
       <label><span data-i18n="table:aw.state">演示状态</span><select data-aw-state><option value="ready" data-i18n="table:aw.ready">正常</option><option value="loading" data-i18n="table:aw.loading">首次加载</option><option value="refreshing" data-i18n="table:aw.refreshing">刷新中</option><option value="error" data-i18n="table:aw.errorOption">加载失败</option><option value="empty" data-i18n="table:aw.emptyOption">无数据</option></select></label>
 <label><span data-i18n="table:scenario.mixed">各行动作不同</span><input type="checkbox" data-aw-mixed-actions></label><label><span data-i18n="table:scenario.long">长操作文案</span><input type="checkbox" data-aw-long-labels></label></div></details>
 <p class="aw-table-note" data-aw-scenario-status role="status"></p>
+<p class="aw-table-note"><span data-i18n="table:aw.columnsDefaultExample">此表默认隐藏“更新时间”。点“显示列”可调整，选择“恢复默认”后仍需点击“应用”。</span></p>
     <div class="aw-table-region" data-aw-region>
     <form class="aw-table-filters" data-aw-filters novalidate aria-labelledby="aw-table-filters-title">
       <span class="visually-hidden" id="aw-table-filters-title" data-i18n="table:aw.filtersTitle">筛选条件</span>
@@ -311,6 +312,11 @@
 </td>
 <td><span data-i18n="table:dev.api.props.r6c2">实测内容盒；密度基线 32 / 40 / 48px，内容可增高。未设 scrollY 且非弹窗内嵌时默认启用吸顶表头与视口吸底横向滚动条（自动测量顶栏/吸顶页头与移动端底栏偏移，根容器 isolation: isolate 隔离层叠）；显式 scrollY 或 sticky: false 分别改用盒内滚动或关闭吸底。空间不足逐级解除固定并局部横滚；省略单元格仅在真实截断时启用键盘聚焦与全文提示。显示列位于结果工具栏右侧，与视图切换同组；不占用表头。</span>
 </td>
+</tr>
+<tr>
+<th scope="row"><code>columnSettings.defaultHiddenIds</code></th>
+<td><span data-i18n="table:dev.api.props.columnDefaults">可选。缺省时显示全列。</span></td>
+<td><span data-i18n="table:dev.api.props.columnDefaultsRule">声明默认隐藏的可选业务列 id。有效的已保存偏好优先，包括空数组。恢复默认只修改草稿，应用后才改变表格，且不触发查询。</span></td>
 </tr>
 </tbody>
 </table>
