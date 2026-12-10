@@ -88,6 +88,18 @@
       : measuredScroll;
     return { offsetHeader: offsetHeader, offsetScroll: offsetScroll };
   }
+  function normalizeHiddenColumns(ids, optionalColumn) {
+    return new Set(Array.isArray(ids) ? ids.filter(optionalColumn) : []);
+  }
+  function readHiddenColumns(readPreference, defaultHiddenIds, optionalColumn) {
+    try {
+      var saved = JSON.parse(readPreference());
+      if (saved && saved.schemaVersion === 1 && Array.isArray(saved.hiddenIds) && saved.hiddenIds.every(function (id) { return typeof id === 'string'; })) {
+        return normalizeHiddenColumns(saved.hiddenIds, optionalColumn);
+      }
+    } catch (_) { /* Invalid or unavailable storage falls back to the configured defaults. */ }
+    return normalizeHiddenColumns(defaultHiddenIds, optionalColumn);
+  }
   var dispose = null;
   function mount(slot) {
     if (dispose) { dispose(); dispose = null; }
@@ -118,15 +130,11 @@
       { key: 'version', semantic: 'text', min: 112, preferred: 136 },
       { key: 'updated', semantic: 'dateTime', min: 168, preferred: 196 }
     ];
-    var hiddenColumns = new Set(), columnDraft = new Set(), columnPanelContext = null;
+    var columnDraft = new Set(), columnPanelContext = null;
+    var defaultHiddenIds = ['updated'];
     var columnStorageKey = 'aw:table-demo:columns:v1';
     function optionalColumn(key) { return ['status', 'version', 'updated'].includes(key); }
-    try {
-      var storedColumns = JSON.parse(localStorage.getItem(columnStorageKey));
-      if (storedColumns && storedColumns.schemaVersion === 1 && Array.isArray(storedColumns.hiddenIds) && storedColumns.hiddenIds.every(function (key) { return typeof key === 'string'; })) {
-        hiddenColumns = new Set(storedColumns.hiddenIds.filter(optionalColumn));
-      }
-    } catch (_) { /* Invalid or unavailable storage falls back to all columns. */ }
+    var hiddenColumns = readHiddenColumns(function () { return localStorage.getItem(columnStorageKey); }, defaultHiddenIds, optionalColumn);
     function visibleColumnDefinitions() { return columnDefinitions.filter(function (column) { return !hiddenColumns.has(column.key); }); }
     function paintColumnDraft() {
       host.querySelector('[data-aw-column-options]').innerHTML = columnDefinitions.filter(function (column) { return column.key !== 'selection'; }).concat(actionWidth() ? [{ key: 'actions' }] : []).map(function (column) {
@@ -592,7 +600,7 @@
       var action = buttonNode.dataset.awCommand;
       if (action === 'columns') { openColumns(); return; }
       if (action === 'columnsCancel') { closeColumns(true); return; }
-      if (action === 'columnsReset') { columnDraft = new Set(); paintColumnDraft(); return; }
+      if (action === 'columnsReset') { columnDraft = normalizeHiddenColumns(defaultHiddenIds, optionalColumn); paintColumnDraft(); return; }
       if (action === 'columnsApply') {
         hiddenColumns = new Set(columnDraft);
         try { localStorage.setItem(columnStorageKey, JSON.stringify({ schemaVersion: 1, hiddenIds: Array.from(hiddenColumns) })); } catch (_) { /* Preferences remain usable for this view. */ }
@@ -710,5 +718,5 @@
     render();
     dispose = function () { alive = false; cancelRequest(); auxiliaryTimers.forEach(clearTimeout); auxiliaryTimers.clear(); actionCleanups.forEach(function (cleanup) { cleanup(); }); filters.destroy(); observer.disconnect(); closeMenu(false); if (dialog) dialog.remove(); if (document.fonts) document.fonts.removeEventListener('loadingdone', onFontsChange); document.removeEventListener('pointerdown', outside); document.removeEventListener('scroll', onScroll, true); };
   }
-  return { mount: mount, planActions: planActions, planActionColumn: planActionColumn, reduceQuery: reduceQuery, createRequestCoordinator: createRequestCoordinator, resolveStickyLayout: resolveStickyLayout };
+  return { mount: mount, planActions: planActions, planActionColumn: planActionColumn, reduceQuery: reduceQuery, createRequestCoordinator: createRequestCoordinator, resolveStickyLayout: resolveStickyLayout, normalizeHiddenColumns: normalizeHiddenColumns, readHiddenColumns: readHiddenColumns };
 });

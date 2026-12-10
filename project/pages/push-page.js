@@ -6,6 +6,7 @@
   <h2><span data-i18n="push-page:text.002">推送任务 PushPage</span></h2>
   <p class="lede"><span data-i18n="push-page:text.003">推送任务页记录每个推送批次的时间、方式、目标设备和结果统计。成功、失败、部分成功都要给出可执行的下一步。</span></p>
   <p class="lede"><span data-i18n="push-page:executionSummaryContract">AWTaskExecutionSummary 展示业务已计算的状态和数量。切换状态由页面执行一次查询。普通推送可以只提供状态筛选。</span></p>
+  <p><span data-i18n="push-page:executionDetailsNavigation">安装任务、固件推送和资源包推送的详情页在基本信息之前显示执行汇总。激活汇总中的「设备执行明细」链接，将焦点移到吸顶页头下方的明细区，沿用当前设备筛选、排序和分页，触发 0 次数据读取。</span></p>
 
   <div class="surface" style="padding:0;overflow:hidden">
     <!-- 工具栏 + 搜索 -->

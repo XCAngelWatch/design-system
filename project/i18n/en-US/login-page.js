@@ -80,6 +80,7 @@
     "text.080": "× Incorrect position",
     "text.081": "2nd failure · 1 attempt left",
     "text.082": "Specification Notes",
+    "shortViewport": "When the viewport is wider than 480 CSS pixels, no wider than 992 CSS pixels, and no taller than 720 CSS pixels, sign-in and password recovery keep the brand mark and hide the tagline and decorative illustration. Prioritize primary actions above the fold and allow long forms and verification steps to scroll vertically.",
     "text.083": "Language switch: inline at the top right.",
     "text.084": "This replaces the current footer popover pattern, matches AntD v6 habits, and keeps language switching from being buried at the bottom.",
     "text.085": "Background image, ICP, product name, and logo are all white-label tokens",

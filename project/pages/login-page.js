@@ -188,6 +188,7 @@
 
   <div class="subsection">
     <h3><span data-i18n="login-page:text.082">规范要点</span></h3>
+    <p><span data-i18n="login-page:shortViewport">视口宽度大于 480 CSS px 且不超过 992 CSS px，高度不超过 720 CSS px 时，登录和找回密码保留品牌标识，收起宣传语与装饰插画。主要操作优先显示在首屏，长表单及验证步骤支持纵向滚动。</span></p>
     <div class="alert info"><div class="ico">i</div><div class="content"><strong><span data-i18n="login-page:text.083">语言切换：右上 inline。</span></strong><span data-i18n="login-page:text.084">取代现网 footer popover 形态，符合 antd v6 习惯，且多语种切换不应被埋在最底端。</span></div></div>
     <div class="alert info" style="margin-top:8px"><div class="ico">i</div><div class="content"><strong><span data-i18n="login-page:text.085">背景图、ICP、产品名、Logo 均为白标 token</span></strong><span data-i18n="login-page:text.086">，参见</span> <a href="#/whitelabel" style="color: var(--aw-primary-text)"><span data-i18n="login-page:text.087">白标 / 租户主题</span></a> <span data-i18n="login-page:text.088">章节。</span></div></div>
     <div class="alert warning" style="margin-top:8px"><div class="ico">!</div><div class="content"><strong><span data-i18n="login-page:text.089">MFA / 邮箱验证 / 强制改密 / 风控验证</span></strong><span data-i18n="login-page:text.090">均由后端认证响应决定；</span><span data-i18n="login-page:text.091">前端只按返回步骤渲染，不把邮箱当作默认登录账号，也不自行常驻验证码。认证字段名必须先进入业务能力契约。</span></div></div>

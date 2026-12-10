@@ -1,5 +1,24 @@
 const assert = require('node:assert/strict');
-const { planActions, planActionColumn, reduceQuery, createRequestCoordinator, resolveStickyLayout } = require('../project/demos/aw-table');
+const {
+  planActions, planActionColumn, reduceQuery, createRequestCoordinator, resolveStickyLayout,
+  normalizeHiddenColumns, readHiddenColumns,
+} = require('../project/demos/aw-table');
+
+assert.equal(typeof readHiddenColumns, 'function', 'the demo resolves initial or saved column preferences');
+const optionalColumn = id => ['status', 'version', 'updated'].includes(id);
+const defaultHiddenIds = ['updated', 'updated', 'name', 'actions', 'unknown'];
+assert.deepEqual(readHiddenColumns(() => null, defaultHiddenIds, optionalColumn), new Set(['updated']));
+assert.deepEqual(readHiddenColumns(() => 'invalid JSON', defaultHiddenIds, optionalColumn), new Set(['updated']));
+assert.deepEqual(readHiddenColumns(() => '{"schemaVersion":2,"hiddenIds":[]}', defaultHiddenIds, optionalColumn), new Set(['updated']));
+assert.deepEqual(readHiddenColumns(() => '{"schemaVersion":1,"hiddenIds":["version",null]}', defaultHiddenIds, optionalColumn), new Set(['updated']));
+assert.deepEqual(readHiddenColumns(() => { throw new Error('storage unavailable'); }, defaultHiddenIds, optionalColumn), new Set(['updated']));
+assert.deepEqual(readHiddenColumns(() => null, undefined, optionalColumn), new Set());
+assert.deepEqual(readHiddenColumns(() => '{"schemaVersion":1,"hiddenIds":[]}', defaultHiddenIds, optionalColumn), new Set(), 'a saved all-visible preference takes precedence');
+const appliedColumns = readHiddenColumns(() => '{"schemaVersion":1,"hiddenIds":["version","version","name","actions","unknown"]}', defaultHiddenIds, optionalColumn);
+assert.deepEqual(appliedColumns, new Set(['version']), 'saved preferences win and leave other columns visible');
+assert.deepEqual(normalizeHiddenColumns(defaultHiddenIds, optionalColumn), new Set(['updated']), 'restore uses a normalized draft of the configured defaults');
+assert.deepEqual(appliedColumns, new Set(['version']), 'preparing the restore draft leaves the applied selection unchanged');
+
 const action = (key, width = 40, extra = {}) => ({ key, width, ...extra });
 const normal = Array.from({ length: 5 }, (_, n) => action(String(n)));
 for (let n = 0; n <= 5; n++) {
