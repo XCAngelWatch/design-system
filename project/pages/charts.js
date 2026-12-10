@@ -4,7 +4,7 @@
 <section class="section" id="charts">
   <p class="section-eyebrow"><span data-i18n="charts:text.001">业务模式 · 图表与可视化</span></p>
   <h2><span data-i18n="charts:text.002">数据图表 Charts</span></h2>
-  <p class="lede"><span data-i18n="charts:text.003">统一使用 </span><code>echarts</code> + <code>echarts-for-react</code><span data-i18n="charts:text.004">(v6 · Apache 2.0) 作为唯一图表方案，覆盖业务统计、复杂场景（拓扑 / 桑基 / 关系图）与大屏需求。所有图表通过 </span><code>setOption</code><span data-i18n="charts:text.005"> 注入 design tokens —— 8 色业务序列、状态色直接复用、坐标轴 / 网格 / Tooltip 视觉一致。</span></p>
+  <p class="lede"><span data-i18n="charts:text.003">统一使用 </span><code>echarts</code> + <code>echarts-for-react</code><span data-i18n="charts:text.004">(v6 · Apache 2.0) 作为唯一图表方案，覆盖业务统计、复杂场景（拓扑 / 桑基 / 关系图）与大屏需求。所有图表通过 </span><code>setOption</code><span data-i18n="charts:text.005"> 注入设计令牌，统一单序列、业务分类、图形状态及坐标轴、网格和 Tooltip 的主题表现。</span></p>
 
   <div class="subsection">
     <h3><span data-i18n="charts:text.006">选型决策树</span></h3>
@@ -33,7 +33,7 @@
       <tbody>
         <tr><td><b><span data-i18n="charts:text.048">活跃设备</span></b></td><td><span data-i18n="charts:text.049">当日活跃、七天内活跃、30天内活跃、设备活跃数据、近7日、活跃设备数</span></td><td><span data-i18n="charts:text.050">KPI Cards + Line + Bar；默认近7日，可切 30 日</span></td><td><span data-i18n="charts:text.051">设备编号、机构、最后活跃时间、活跃天数、在线时长、位置上报状态</span></td></tr>
         <tr><td><b><span data-i18n="charts:text.052">激活设备</span></b></td><td><span data-i18n="charts:text.053">当日激活、七天内激活、30天内激活、设备激活数据、激活设备、设备激活数</span></td><td><span data-i18n="charts:text.054">KPI Cards + Line + Region Bar；按机构 / 机型下钻</span></td><td><span data-i18n="charts:text.055">设备编号、激活时间、所属机构、设备型号、系统版本、激活来源</span></td></tr>
-        <tr><td><b><span data-i18n="charts:text.056">固件统计</span></b></td><td><span data-i18n="charts:text.057">固件统计、升级文件统计详情、详情、列表视图</span></td><td><span data-i18n="charts:text.058">Stacked Bar + Donut + Detail Table；状态色映射成功 / 失败 / 进行中</span></td><td><span data-i18n="charts:text.059">固件版本、升级文件、适配机型、目标设备、成功、失败、升级中、失败原因</span></td></tr>
+        <tr><td><b><span data-i18n="charts:text.056">固件统计</span></b></td><td><span data-i18n="charts:text.057">固件统计、升级文件统计详情、详情、列表视图</span></td><td><span data-i18n="charts:text.058">Stacked Bar + Donut + Detail Table；按成功 / 失败 / 进行中映射图形状态色</span></td><td><span data-i18n="charts:text.059">固件版本、升级文件、适配机型、目标设备、成功、失败、升级中、失败原因</span></td></tr>
       </tbody>
     </table>
     <div class="demo-grid cols-3" style="margin-top:12px">
@@ -56,19 +56,32 @@
   </div>
 
   <div class="subsection">
-    <h3><span data-i18n="charts:text.069">业务序列色板 · 8 色</span></h3>
-    <p style="font-size:13px;color:var(--aw-text-2);max-width:720px;line-height:1.7;margin:0 0 12px"><span data-i18n="charts:text.070">图表序列专属 8 色，</span><b><span data-i18n="charts:text.071">独立于</span></b> <a href="#/palette" style="color: var(--aw-primary-text)"><span data-i18n="charts:text.072">palette 页</span></a><span data-i18n="charts:text.073">的标签色板 —— 标签色板优化"文字 / 底色对比度 + 业务语义"，图表色板优化"序列间区分度 + 色弱可达"。两者职责不同，token 也分离：标签用 </span><code>--aw-{hue}-{step}</code><span data-i18n="charts:text.074">，图表用 </span><code>--aw-chart-1..8</code><span data-i18n="charts:text.075">。多系列图表按下表顺序取色，dark 模式自动切提亮变体。</span></p>
-    <div class="chart-color-bar">
-      <div><span class="chart-color-swatch" style="background:var(--aw-chart-1)" aria-hidden="true"></span><span class="chart-color-label">① Blue</span></div>
-      <div><span class="chart-color-swatch" style="background:var(--aw-chart-2)" aria-hidden="true"></span><span class="chart-color-label">② Aqua</span></div>
-      <div><span class="chart-color-swatch" style="background:var(--aw-chart-3)" aria-hidden="true"></span><span class="chart-color-label">③ Indigo</span></div>
-      <div><span class="chart-color-swatch" style="background:var(--aw-chart-4)" aria-hidden="true"></span><span class="chart-color-label">④ Gold</span></div>
-      <div><span class="chart-color-swatch" style="background:var(--aw-chart-5)" aria-hidden="true"></span><span class="chart-color-label">⑤ Coral</span></div>
-      <div><span class="chart-color-swatch" style="background:var(--aw-chart-6)" aria-hidden="true"></span><span class="chart-color-label">⑥ Cyan</span></div>
-      <div><span class="chart-color-swatch" style="background:var(--aw-chart-7)" aria-hidden="true"></span><span class="chart-color-label">⑦ Plum</span></div>
-      <div><span class="chart-color-swatch" style="background:var(--aw-chart-8)" aria-hidden="true"></span><span class="chart-color-label">⑧ Orange</span></div>
+    <h3><span data-i18n="charts:text.069">图表配色</span></h3>
+    <h4 style="font-size:13px;margin:14px 0 6px"><span data-i18n="charts:text.070">单序列</span></h4>
+    <p style="display:flex;align-items:center;gap:8px;margin:0 0 8px"><span class="chart-color-swatch" style="background:var(--aw-chart-primary);width:40px;height:16px" aria-hidden="true"></span><code>--aw-chart-primary</code></p>
+    <p style="font-size:13px;color:var(--aw-text-2);margin:0 0 12px"><span data-i18n="charts:text.071">单指标趋势和常规比较使用蓝色。趋势面积使用同色浅填，坐标轴与网格保持中性。</span></p>
+    <h4 style="font-size:13px;margin:14px 0 6px"><span data-i18n="charts:text.072">业务分类 · 八色序列</span></h4>
+    <p style="font-size:13px;color:var(--aw-text-2);margin:0 0 8px"><span data-i18n="charts:text.073">按顺序为机型等业务分类取色。同一类别在图表和图例中使用同一色值。</span> <code>--aw-chart-1..8</code></p>
+    <div class="chart-color-bar" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,76px),1fr))">
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-1)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.244">紫</span></div>
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-2)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.245">青</span></div>
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-3)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.246">品红</span></div>
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-4)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.247">橙</span></div>
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-5)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.248">蓝灰</span></div>
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-6)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.249">绿</span></div>
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-7)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.250">深蓝</span></div>
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-8)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.251">赭金</span></div>
     </div>
-    <p style="font-size:12px;color:var(--aw-text-3);margin:14px 0 0;line-height:1.7"><b style="color:var(--aw-text-2)"><span data-i18n="charts:text.076">状态分布特例：</span></b><span data-i18n="charts:text.077">设备状态饼图 / 堆叠柱用</span><b><span data-i18n="charts:text.078">状态色直接映射</span></b><span data-i18n="charts:text.079">（success 绿 / warning 黄 / danger 红 / 灰中性），不取业务序列色 —— 保持与列表 status pill 视觉同色。</span></p>
+    <h4 style="font-size:13px;margin:14px 0 6px"><span data-i18n="charts:text.074">图形状态</span></h4>
+    <p style="font-size:13px;color:var(--aw-text-2);margin:0 0 8px"><span data-i18n="charts:text.075">设备状态和任务结果按业务含义使用专用图形色阶。</span> <code style="overflow-wrap:anywhere">--aw-chart-{info,success,neutral,warning,danger}</code></p>
+    <div class="chart-color-bar" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,76px),1fr))">
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-info)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.076">信息</span></div>
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-success)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.077">成功</span></div>
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-neutral)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.078">中性</span></div>
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-warning)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.079">警告</span></div>
+      <div><span class="chart-color-swatch" style="background:var(--aw-chart-danger)" aria-hidden="true"></span><span class="chart-color-label" data-i18n="charts:text.243">异常</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--aw-text-2);margin:8px 0 0"><span data-i18n="charts:text.252">图形与图例色点同色，图例始终保留状态名称和数值。图形状态色有独立的浅色和暗色取值。表格标签、图标与反馈沿用各自的语义令牌。</span></p>
   </div>
 
   <div class="subsection">
@@ -82,6 +95,10 @@
         <tr><td><span data-i18n="charts:text.087">数字格式</span></td><td><span data-i18n="charts:text.088">千分位 + 单位置后</span></td><td><span data-i18n="charts:text.089">对接 data-format 页</span></td></tr>
         <tr><td>Tooltip</td><td><span data-i18n="charts:text.090">活动主题背景与文字；阴影参考 </span><code>--aw-shadow-2</code></td><td><span data-i18n="charts:text.091">背景 --aw-bg-elevated，文字 --aw-text-1</span></td></tr>
         <tr><td><span data-i18n="charts:text.092">图例</span></td><td><span data-i18n="charts:text.093">位置默认下方居中</span></td><td><span data-i18n="charts:text.094">类目 ≥ 6 个用右侧纵向</span></td></tr>
+        <tr><td><span data-i18n="charts:text.253">扇区分隔</span></td><td><span data-i18n="charts:text.254">扇区之间露出细缝，小扇区按比例缩小细缝，零值保留在图例。</span></td><td><code>--aw-bg-elevated</code></td></tr>
+        <tr><td><span data-i18n="charts:text.255">柱轨</span></td><td><span data-i18n="charts:text.256">用中性底轨表示未填充部分。</span></td><td><code>--aw-chart-track</code></td></tr>
+        <tr><td><span data-i18n="charts:text.257">状态读数</span></td><td><span data-i18n="charts:text.258">正文使用文本令牌。在线率等需高亮的成功读数使用满足 AA 对比度的文字色。</span></td><td><code>--aw-text-1</code> / <code>--aw-chart-success-text</code></td></tr>
+        <tr><td><span data-i18n="charts:text.261">应用版本安装占比</span></td><td><span data-i18n="charts:text.262">版本表格内的安装占比条统一使用分类首色紫。</span></td><td><code>--aw-chart-1</code></td></tr>
         <tr><td><span data-i18n="charts:text.095">圆角</span></td><td><span data-i18n="charts:text.096">柱状图顶部圆角 2px</span></td><td><span data-i18n="charts:text.097">对接 </span><code>--aw-radius-sm</code></td></tr>
         <tr><td><span data-i18n="charts:text.098">动画</span></td><td><span data-i18n="charts:text.099">入场 320ms / 实时刷新 ≤ 200ms</span></td><td><span data-i18n="charts:text.100">对接 motion 页 ease 曲线</span></td></tr>
       </tbody>
@@ -93,55 +110,62 @@
     <div class="demo-grid cols-2">
       <div class="surface">
         <div class="tag-meta" style="margin-bottom:10px"><span data-i18n="charts:text.102">趋势 · Line</span></div>
-        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
-          <line x1="30" y1="20" x2="30" y2="120" stroke="#D9D9D9"/>
-          <line x1="30" y1="120" x2="270" y2="120" stroke="#D9D9D9"/>
-          <line x1="30" y1="40" x2="270" y2="40" stroke="#F0F0F0" stroke-dasharray="2 3"/>
-          <line x1="30" y1="80" x2="270" y2="80" stroke="#F0F0F0" stroke-dasharray="2 3"/>
-          <polyline points="30,90 70,72 110,80 150,55 190,38 230,48 270,30" fill="none" stroke="var(--aw-chart-1)" stroke-width="2" stroke-linejoin="round"/>
-          <polyline points="30,100 70,95 110,88 150,70 190,72 230,60 270,55" fill="none" stroke="var(--aw-chart-2)" stroke-width="2" stroke-linejoin="round"/>
-          <text x="20" y="125" font-size="10" fill="#6B7280">0</text>
-          <text x="20" y="85" font-size="10" fill="#6B7280">5k</text>
-          <text x="15" y="45" font-size="10" fill="#6B7280">10k</text>
-          <text x="30" y="135" font-size="10" fill="#6B7280">04-22</text>
-          <text x="240" y="135" font-size="10" fill="#6B7280">04-28</text>
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" role="img" aria-labelledby="chart-demo-trend">
+          <title id="chart-demo-trend" data-i18n="charts:text.104">4 月 22 日至 28 日在线设备趋势，从 3,750 台升至 11,250 台。</title>
+          <defs><linearGradient id="chart-demo-online-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--aw-chart-primary)" stop-opacity="0.15"/><stop offset="100%" stop-color="var(--aw-chart-primary)" stop-opacity="0"/></linearGradient></defs>
+          <line x1="30" y1="20" x2="30" y2="120" stroke="var(--aw-border-1)"/>
+          <line x1="30" y1="120" x2="270" y2="120" stroke="var(--aw-border-1)"/>
+          <line x1="30" y1="40" x2="270" y2="40" stroke="var(--aw-border-3)" stroke-dasharray="2 3"/>
+          <line x1="30" y1="80" x2="270" y2="80" stroke="var(--aw-border-3)" stroke-dasharray="2 3"/>
+          <polygon points="30,90 70,72 110,80 150,55 190,38 230,48 270,30 270,120 30,120" fill="url(#chart-demo-online-fill)"/>
+          <polyline points="30,90 70,72 110,80 150,55 190,38 230,48 270,30" fill="none" stroke="var(--aw-chart-primary)" stroke-width="2" stroke-linejoin="round"/>
+          <g font-size="10" fill="var(--aw-text-3)">
+            <text x="20" y="125">0</text><text x="15" y="85">5k</text><text x="10" y="45">10k</text>
+            <text x="30" y="135">04-22</text><text x="240" y="135">04-28</text>
+          </g>
         </svg>
-        <div style="margin-top:8px;font-size:12px;color:var(--aw-text-3);display:flex;gap:14px"><span><span style="display:inline-block;width:10px;height:2px;background:var(--aw-chart-1);margin-right:4px;vertical-align:middle"></span><span data-i18n="charts:text.103">在线设备</span></span><span><span style="display:inline-block;width:10px;height:2px;background:var(--aw-chart-2);margin-right:4px;vertical-align:middle"></span><span data-i18n="charts:text.104">心跳数</span></span></div>
+        <div style="margin-top:8px;font-size:12px;color:var(--aw-text-2)"><span style="display:inline-block;width:10px;height:2px;background:var(--aw-chart-primary);margin-right:4px;vertical-align:middle" aria-hidden="true"></span><span data-i18n="charts:text.103">在线设备</span></div>
       </div>
       <div class="surface">
         <div class="tag-meta" style="margin-bottom:10px"><span data-i18n="charts:text.105">占比 · Donut</span></div>
-        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
-          <circle cx="80" cy="70" r="42" fill="none" stroke="var(--aw-success)" stroke-width="22" stroke-dasharray="180 264"/>
-          <circle cx="80" cy="70" r="42" fill="none" stroke="var(--aw-warning)" stroke-width="22" stroke-dasharray="38 264" stroke-dashoffset="-180"/>
-          <circle cx="80" cy="70" r="42" fill="none" stroke="var(--aw-danger)" stroke-width="22" stroke-dasharray="20 264" stroke-dashoffset="-218"/>
-          <circle cx="80" cy="70" r="42" fill="none" stroke="#6B7280" stroke-width="22" stroke-dasharray="26 264" stroke-dashoffset="-238"/>
-          <text x="80" y="68" font-size="14" font-weight="600" text-anchor="middle" fill="#1F2937">12,486</text>
-          <text x="80" y="84" font-size="10" text-anchor="middle" fill="#6B7280"><tspan data-i18n="charts:text.106">总数</tspan></text>
-          <g transform="translate(160,30)" font-size="11" fill="#4B5563">
-            <circle cx="0" cy="0" r="4" fill="#389E0D"/><text x="10" y="4"><tspan data-i18n="charts:text.107">在线 8,856</tspan></text>
-            <circle cx="0" cy="20" r="4" fill="#D48806"/><text x="10" y="24"><tspan data-i18n="charts:text.108">升级 1,872</tspan></text>
-            <circle cx="0" cy="40" r="4" fill="#CF1322"/><text x="10" y="44"><tspan data-i18n="charts:text.109">故障 984</tspan></text>
-            <circle cx="0" cy="60" r="4" fill="#6B7280"/><text x="10" y="64"><tspan data-i18n="charts:text.110">离线 774</tspan></text>
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" role="img" aria-labelledby="chart-demo-status">
+          <title id="chart-demo-status" data-i18n="charts:text.259">设备状态：共 12,486 台，在线 8,856 台，升级中 1,872 台，故障 984 台，离线 774 台。</title>
+          <g fill="none" stroke-width="16" transform="rotate(-90 80 70)">
+            <circle cx="80" cy="70" r="42" pathLength="100" stroke="var(--aw-chart-success)" stroke-dasharray="70.28 100" stroke-dashoffset="-0.33"/>
+            <circle cx="80" cy="70" r="42" pathLength="100" stroke="var(--aw-chart-info)" stroke-dasharray="14.34 100" stroke-dashoffset="-71.25"/>
+            <circle cx="80" cy="70" r="42" pathLength="100" stroke="var(--aw-chart-danger)" stroke-dasharray="7.23 100" stroke-dashoffset="-86.25"/>
+            <circle cx="80" cy="70" r="42" pathLength="100" stroke="var(--aw-chart-neutral)" stroke-dasharray="5.55 100" stroke-dashoffset="-94.13"/>
+          </g>
+          <text x="80" y="68" font-size="14" font-weight="600" text-anchor="middle" fill="var(--aw-text-1)">12,486</text>
+          <text x="80" y="84" font-size="10" text-anchor="middle" fill="var(--aw-text-3)"><tspan data-i18n="charts:text.106">总数</tspan></text>
+          <g transform="translate(160,30)" font-size="11" fill="var(--aw-text-2)">
+            <circle cx="0" cy="0" r="4" fill="var(--aw-chart-success)"/><text x="10" y="4"><tspan data-i18n="charts:text.107">在线 8,856</tspan></text>
+            <circle cx="0" cy="20" r="4" fill="var(--aw-chart-info)"/><text x="10" y="24"><tspan data-i18n="charts:text.108">升级中 1,872</tspan></text>
+            <circle cx="0" cy="40" r="4" fill="var(--aw-chart-danger)"/><text x="10" y="44"><tspan data-i18n="charts:text.109">故障 984</tspan></text>
+            <circle cx="0" cy="60" r="4" fill="var(--aw-chart-neutral)"/><text x="10" y="64"><tspan data-i18n="charts:text.110">离线 774</tspan></text>
           </g>
         </svg>
       </div>
       <div class="surface">
-        <div class="tag-meta" style="margin-bottom:10px"><span data-i18n="charts:text.111">对比 · Bar</span></div>
-        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
-          <line x1="60" y1="20" x2="60" y2="120" stroke="#D9D9D9"/>
-          <line x1="60" y1="120" x2="270" y2="120" stroke="#D9D9D9"/>
+        <div class="tag-meta" style="margin-bottom:10px"><span data-i18n="charts:text.111">地区对比 · 分类条形图</span></div>
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" role="img" aria-labelledby="chart-demo-regions">
+          <title id="chart-demo-regions" data-i18n="charts:text.260">地区设备数：华东 5,420 台，华南 3,210 台，华北 2,180 台，西部 1,676 台。</title>
+          <line x1="60" y1="20" x2="60" y2="120" stroke="var(--aw-border-1)"/>
+          <line x1="60" y1="120" x2="270" y2="120" stroke="var(--aw-border-1)"/>
           <rect x="60" y="32" width="180" height="14" rx="2" fill="var(--aw-chart-1)"/>
-          <rect x="60" y="52" width="140" height="14" rx="2" fill="var(--aw-chart-1)"/>
-          <rect x="60" y="72" width="100" height="14" rx="2" fill="var(--aw-chart-1)"/>
-          <rect x="60" y="92" width="60" height="14" rx="2" fill="var(--aw-chart-1)"/>
-          <text x="55" y="42" font-size="10" text-anchor="end" fill="#4B5563"><tspan data-i18n="charts:text.112">华东</tspan></text>
-          <text x="55" y="62" font-size="10" text-anchor="end" fill="#4B5563"><tspan data-i18n="charts:text.113">华南</tspan></text>
-          <text x="55" y="82" font-size="10" text-anchor="end" fill="#4B5563"><tspan data-i18n="charts:text.114">华北</tspan></text>
-          <text x="55" y="102" font-size="10" text-anchor="end" fill="#4B5563"><tspan data-i18n="charts:text.115">西部</tspan></text>
-          <text x="245" y="42" font-size="10" fill="#1F2937">5,420</text>
-          <text x="205" y="62" font-size="10" fill="#1F2937">3,210</text>
-          <text x="165" y="82" font-size="10" fill="#1F2937">2,180</text>
-          <text x="125" y="102" font-size="10" fill="#1F2937">1,676</text>
+          <rect x="60" y="52" width="107" height="14" rx="2" fill="var(--aw-chart-2)"/>
+          <rect x="60" y="72" width="72" height="14" rx="2" fill="var(--aw-chart-3)"/>
+          <rect x="60" y="92" width="56" height="14" rx="2" fill="var(--aw-chart-4)"/>
+          <g font-size="10" text-anchor="end" fill="var(--aw-text-2)">
+            <text x="55" y="42"><tspan data-i18n="charts:text.112">华东</tspan></text>
+            <text x="55" y="62"><tspan data-i18n="charts:text.113">华南</tspan></text>
+            <text x="55" y="82"><tspan data-i18n="charts:text.114">华北</tspan></text>
+            <text x="55" y="102"><tspan data-i18n="charts:text.115">西部</tspan></text>
+          </g>
+          <g font-size="10" fill="var(--aw-text-1)">
+            <text x="245" y="42">5,420</text><text x="172" y="62">3,210</text>
+            <text x="137" y="82">2,180</text><text x="121" y="102">1,676</text>
+          </g>
         </svg>
       </div>
       <div class="surface">
@@ -151,10 +175,10 @@
           <div style="font-size:38px;font-weight:600;color:var(--aw-text-1);line-height:1.1;margin:6px 0;font-feature-settings:'tnum'">128 <span style="font-size:16px;font-weight:400;color:var(--aw-text-3)"><span data-i18n="charts:text.118">台/分</span></span></div>
           <div style="font-size:12px;color:var(--aw-success)"><span data-i18n="charts:text.119">↑ +12 较上一分钟</span></div>
         </div>
-        <svg viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
-          <polyline points="0,28 20,24 40,30 60,18 80,22 100,16 120,12 140,18 160,10 180,14 200,8" fill="none" stroke="var(--aw-chart-1)" stroke-width="1.5" stroke-linejoin="round"/>
-          <linearGradient id="trendG" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--aw-chart-1)" stop-opacity="0.18"/><stop offset="100%" stop-color="var(--aw-chart-1)" stop-opacity="0"/></linearGradient>
-          <polygon points="0,28 20,24 40,30 60,18 80,22 100,16 120,12 140,18 160,10 180,14 200,8 200,40 0,40" fill="url(#trendG)"/>
+        <svg viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" aria-hidden="true">
+          <defs><linearGradient id="chart-demo-trend-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--aw-chart-primary)" stop-opacity="0.15"/><stop offset="100%" stop-color="var(--aw-chart-primary)" stop-opacity="0"/></linearGradient></defs>
+          <polygon points="0,28 20,24 40,30 60,18 80,22 100,16 120,12 140,18 160,10 180,14 200,8 200,40 0,40" fill="url(#chart-demo-trend-fill)"/>
+          <polyline points="0,28 20,24 40,30 60,18 80,22 100,16 120,12 140,18 160,10 180,14 200,8" fill="none" stroke="var(--aw-chart-primary)" stroke-width="1.5" stroke-linejoin="round"/>
         </svg>
       </div>
     </div>
@@ -194,7 +218,7 @@ import { useChartTheme } from '@/theme/chart';</code></pre></div>
     <p style="font-size:12px;color:var(--aw-text-3);margin:0 0 8px;line-height:1.7" data-i18n="charts:text.143">useChartTheme 随消费者主题状态重读 CSS token。调用页面把解析后的颜色传入 option，主题变化后更新图表；Canvas 颜色值不直接使用 var(--aw-*) 字符串。示例的系列名由调用方从 i18n 传入。</p>
     <div class="code-block"><pre><code>type TrendProps = {
   dates: string[];
-  values: number[];
+  values: (number | null)[];
   seriesLabel: string;
 };
 
@@ -202,7 +226,7 @@ export function Trend({ dates, values, seriesLabel }: TrendProps) {
   const chart = useChartTheme();
   return &lt;TMSChart style={{ height: 280 }} option={{
     aria: { enabled: true },
-    color: [...chart.series],
+    color: [chart.primary],
     xAxis: {
       type: 'category', data: dates,
       axisLabel: { color: chart.axis },
@@ -216,7 +240,18 @@ export function Trend({ dates, values, seriesLabel }: TrendProps) {
       trigger: 'axis', backgroundColor: chart.tooltipBg,
       textStyle: { color: chart.tooltipText },
     },
-    series: [{ name: seriesLabel, type: 'line', data: values }],
+    series: [{
+      name: seriesLabel, type: 'line', data: values, connectNulls: false,
+      areaStyle: {
+        color: {
+          type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
+          colorStops: [
+            { offset: 0, color: chart.alpha(chart.primary, 0.15) },
+            { offset: 1, color: chart.alpha(chart.primary, 0) },
+          ],
+        },
+      },
+    }],
   }} /&gt;;
 }</code></pre></div>
 
@@ -277,7 +312,7 @@ export function Trend({ dates, values, seriesLabel }: TrendProps) {
           <li><span data-i18n="charts:text.217">统一通过 </span><code>&lt;TMSChart /&gt;</code><span data-i18n="charts:text.218"> 调用，禁止业务直接 import echarts-for-react</span></li>
           <li><span data-i18n="charts:text.219">模块按需加载仅在需求与体积验证后采用 </span><code>echarts.use([...])</code><span data-i18n="charts:text.220"> 集中注册，并回归已用图表</span></li>
           <li><span data-i18n="charts:text.221">当前主题颜色由 </span><code>useChartTheme()</code><span data-i18n="charts:text.222"> 读取活动 token，再随主题变化更新 option</span></li>
-          <li><span data-i18n="charts:text.223">状态分布图用 status 色（绿 / 黄 / 红）；多系列按 8 色业务序列顺序</span></li>
+          <li><span data-i18n="charts:text.223">单序列使用图表主蓝，业务分类按色板顺序取色，状态分布按角色使用图形状态色并配文字与数值。</span></li>
           <li><span data-i18n="charts:text.224">Tooltip 使用当前主题背景与文字 token；数字格式遵循 data-format 页</span></li>
           <li><span data-i18n="charts:text.225">渲染器按实际数据量、交互和导出需求选择并验证</span></li>
           <li><span data-i18n="charts:text.226">图表页面在渲染 </span><code>&lt;TMSChart /&gt;</code><span data-i18n="charts:text.227"> 前处理空 / 错误 / 加载与重试</span></li>
@@ -292,7 +327,7 @@ export function Trend({ dates, values, seriesLabel }: TrendProps) {
           <li><span data-i18n="charts:text.231">不要全量 </span><code>import * from 'echarts'</code><span data-i18n="charts:text.232">（包体爆炸 1.2 MB）</span></li>
           <li><span data-i18n="charts:text.233">不要使用内部子路径 </span><code>echarts/lib/*</code><span data-i18n="charts:text.234">，统一从稳定公开入口导入</span></li>
           <li><span data-i18n="charts:text.235">不要引入其他图表库（</span><code>@ant-design/charts</code> / <code>chart.js</code> / <code>recharts</code><span data-i18n="charts:text.236"> / d3 直绘）—— 统一 echarts，避免取色 / 主题分裂</span></li>
-          <li><span data-i18n="charts:text.237">不要在 series 内硬编码 hex（用 token 或 status 色变量）</span></li>
+          <li><span data-i18n="charts:text.237">图表令牌负责图形填色，避免在 series 内硬编码颜色。</span></li>
           <li><span data-i18n="charts:text.238">不要用内置 theme 名替代当前 token；切换主题后重新解析 token 并更新 option，避免沿用旧主题颜色</span></li>
           <li><span data-i18n="charts:text.239">不要在一张图用 ≥ 7 种色相 / 不要 3D 饼图 / 立体柱状图</span></li>
           <li><span data-i18n="charts:text.240">不要让动画 ≥ 600ms / 不要省略 Y 轴零点</span></li>

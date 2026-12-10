@@ -31,6 +31,11 @@ if (contract.consumerRepository !== 'tms2.5-web-ui' ||
   errors.push('contract: consumer repository or copy path drifted');
 }
 
+const chartMarkTokens = [
+  '--aw-chart-primary', '--aw-chart-1', '--aw-chart-2', '--aw-chart-3', '--aw-chart-4',
+  '--aw-chart-5', '--aw-chart-6', '--aw-chart-7', '--aw-chart-8', '--aw-chart-info',
+  '--aw-chart-success', '--aw-chart-neutral', '--aw-chart-warning', '--aw-chart-danger'
+];
 const requiredTokens = [
   '--aw-primary', '--aw-primary-text', '--aw-primary-solid', '--aw-primary-solid-hover',
   '--aw-primary-solid-active', '--aw-primary-hover', '--aw-primary-active', '--aw-primary-bg',
@@ -39,7 +44,8 @@ const requiredTokens = [
   '--aw-text-1', '--aw-text-2', '--aw-text-3', '--aw-text-4', '--aw-text-disabled',
   '--aw-text-on-brand', '--aw-border-1', '--aw-border-2', '--aw-border-3',
   '--aw-fill-1', '--aw-fill-2', '--aw-fill-3', '--aw-fill-4', '--aw-switch-handle', '--aw-bg',
-  '--aw-bg-page', '--aw-bg-elevated'
+  '--aw-bg-page', '--aw-bg-elevated', ...chartMarkTokens,
+  '--aw-chart-track', '--aw-chart-success-text', '--aw-login-ambient-accent'
 ];
 if (contract.tokens.sourceFile !== 'project/styles/tokens.css' || contract.tokens.prefix !== '--aw-' ||
     !same(contract.tokens.required, requiredTokens) || !contract.tokens.consumerExtensions?.allowed ||
@@ -57,6 +63,38 @@ for (const [mode, expected] of Object.entries(contract.tokens.coreValues)) {
   for (const [name, value] of Object.entries(expected)) {
     if (actual[name] !== value) errors.push('tokens.' + mode + ': ' + name + ' expected ' + value + ', got ' + actual[name]);
   }
+}
+
+function contrastRatio(foreground, background) {
+  function luminance(color) {
+    if (!/^#[\da-f]{6}$/i.test(color)) return NaN;
+    const channels = color.slice(1).match(/../g).map(channel => {
+      const value = parseInt(channel, 16) / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  }
+  const a = luminance(foreground);
+  const b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+for (const [mode, tokens] of [['light', light], ['dark', dark]]) {
+  const backgrounds = ['--aw-bg-elevated', '--aw-chart-track'];
+  for (const mark of chartMarkTokens) {
+    for (const background of backgrounds) {
+      if (!(contrastRatio(tokens[mark], tokens[background]) >= 3)) {
+        errors.push(`tokens.${mode}: ${mark} requires 3:1 contrast against ${background}`);
+      }
+    }
+  }
+  if (!(contrastRatio(tokens['--aw-chart-success-text'], tokens['--aw-bg-elevated']) >= 4.5)) {
+    errors.push(`tokens.${mode}: chart success text requires 4.5:1 contrast against the card surface`);
+  }
+}
+const chartDecision = 'docs/decisions/specs/2026-12-10-vivid-chart-palette.md';
+if (!contract.decisionRecords?.includes(chartDecision) || !fs.existsSync(path.join(root, chartDecision))) {
+  errors.push('chart palette: missing decision record');
 }
 
 if (!same(contract.tokens.antdAliasMappings, {

@@ -71,7 +71,7 @@
 <li><span data-i18n="do-dont:t077">不要自建图表 / 地图 / 终端 / 节点编辑器 / 虚拟表（成熟库已经够用）</span></li>
 <li><span data-i18n="do-dont:t078">不要引入其他图表库（</span><code>@ant-design/charts</code> / <code>chart.js</code> / <code>recharts</code> <span data-i18n="do-dont:t079">/ d3 直绘）—— 图表方案统一 echarts v6</span></li>
 <li><span data-i18n="do-dont:t080">不要在业务代码直接</span> <code>import 'echarts-for-react'</code> <span data-i18n="do-dont:t081">—— 必须通过</span> <code>&lt;TMSChart /&gt;</code> <span data-i18n="do-dont:t082">包装层调用</span></li>
-<li><span data-i18n="do-dont:t083">不要在 echarts series 内硬编码 hex —— 用</span> <code>--aw-chart-1..8</code> <span data-i18n="do-dont:t084">或 status token</span></li>
+<li><span data-i18n="do-dont:t083">避免在 echarts series 内硬编码颜色。按图表用途选用</span> <code>--aw-chart-primary</code> / <code>--aw-chart-1..8</code> / <code style="overflow-wrap:anywhere">--aw-chart-{info,success,neutral,warning,danger}</code><span data-i18n="do-dont:t084">，取色规则见</span> <a href="#/charts"><span data-i18n="do-dont:charts-link">数据图表</span></a></li>
 <li><span data-i18n="do-dont:t085">不要在 Sidebar 用品牌蓝铺底色（仅作 3px indicator + 浅蓝 active 底）</span></li>
 <li><span data-i18n="do-dont:t086">不要混淆 AntD size="small" / --aw-h-sm（24px）与用户 Compact 密度（28px），也不要直接套 antd</span> <code>compactAlgorithm</code><span data-i18n="do-dont:t087">；Compact 必须显式设置 controlHeight: 28</span></li>
 <li><span data-i18n="do-dont:t088">不要从设计示例推导退役、锁定等业务状态的可逆性；以领域契约为准</span></li>

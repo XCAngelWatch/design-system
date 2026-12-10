@@ -58,7 +58,7 @@
     "t054": "Cyan",
     "t055": "Extension slot",
     "t056": "Blue",
-    "t057": "info uses #0958D9 (antd blue-7); chart-1 uses antd default #1677FF (blue-6)",
+    "t057": "Info: #0958D9 (blue-7)",
     "t058": "Geekblue · Geekblue",
     "t059": "primary anchor #165DFF (between level 6/7)",
     "t060": "Purple",

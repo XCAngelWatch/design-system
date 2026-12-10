@@ -68,6 +68,7 @@
     "text.064": "Success",
     "text.065": "Failure",
     "text.066": "Upgrading",
-    "text.067": "."
+    "text.067": ".",
+    "text.068": "Device activations generally increased over the past 30 days."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

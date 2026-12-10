@@ -19,18 +19,20 @@
 <div class="dash-charts" style="margin-bottom:12px">
   <div class="dash-chart">
     <div class="row" style="justify-content:space-between"><div class="ttl"><span data-i18n="dash-page:text.014">激活趋势 · 近 30 日</span></div><div class="row"><span class="tag"><span data-i18n="dash-page:text.015">日</span></span><span class="tag tag-blue"><span data-i18n="dash-page:text.016">周</span></span><span class="tag"><span data-i18n="dash-page:text.017">月</span></span></div></div>
-    <div class="spark"><svg viewBox="0 0 400 100" preserveAspectRatio="none">
-      <path d="M0,80 L20,72 L40,68 L60,55 L80,58 L100,42 L120,45 L140,30 L160,35 L180,28 L200,40 L220,32 L240,20 L260,25 L280,18 L300,28 L320,22 L340,15 L360,22 L380,12 L400,16 L400,100 L0,100 Z" fill="var(--aw-primary-bg)"/>
-      <path d="M0,80 L20,72 L40,68 L60,55 L80,58 L100,42 L120,45 L140,30 L160,35 L180,28 L200,40 L220,32 L240,20 L260,25 L280,18 L300,28 L320,22 L340,15 L360,22 L380,12 L400,16" fill="none" stroke="var(--aw-primary)" stroke-width="2"/>
+    <div class="spark"><svg viewBox="0 0 400 100" preserveAspectRatio="none" role="img" aria-labelledby="dashboard-activation-trend">
+      <title id="dashboard-activation-trend" data-i18n="dash-page:text.068">过去 30 天的设备激活数总体上升。</title>
+      <defs><linearGradient id="dashboard-activation-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--aw-chart-primary)" stop-opacity="0.15"/><stop offset="100%" stop-color="var(--aw-chart-primary)" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0,80 L20,72 L40,68 L60,55 L80,58 L100,42 L120,45 L140,30 L160,35 L180,28 L200,40 L220,32 L240,20 L260,25 L280,18 L300,28 L320,22 L340,15 L360,22 L380,12 L400,16 L400,100 L0,100 Z" fill="url(#dashboard-activation-fill)"/>
+      <path d="M0,80 L20,72 L40,68 L60,55 L80,58 L100,42 L120,45 L140,30 L160,35 L180,28 L200,40 L220,32 L240,20 L260,25 L280,18 L300,28 L320,22 L340,15 L360,22 L380,12 L400,16" fill="none" stroke="var(--aw-chart-primary)" stroke-width="2"/>
     </svg></div>
   </div>
   <div class="dash-chart">
     <div class="ttl"><span data-i18n="dash-page:text.018">设备状态分布</span></div>
     <div style="display:flex;flex-direction:column;gap:8px;flex:1">
-      <div><div class="row" style="justify-content:space-between"><span style="font-size:12px"><span data-i18n="dash-page:text.019">在线</span></span><span class="mono" style="font-size:11px">11,902</span></div><div style="height:6px;background:var(--aw-fill-3);border-radius:3px;overflow:hidden;margin-top:4px"><div style="width:95%;height:100%;background:var(--aw-success)"></div></div></div>
-      <div><div class="row" style="justify-content:space-between"><span style="font-size:12px"><span data-i18n="dash-page:text.020">升级中</span></span><span class="mono" style="font-size:11px">312</span></div><div style="height:6px;background:var(--aw-fill-3);border-radius:3px;overflow:hidden;margin-top:4px"><div style="width:2.5%;height:100%;background:var(--aw-warning)"></div></div></div>
-      <div><div class="row" style="justify-content:space-between"><span style="font-size:12px"><span data-i18n="dash-page:text.021">离线</span></span><span class="mono" style="font-size:11px">255</span></div><div style="height:6px;background:var(--aw-fill-3);border-radius:3px;overflow:hidden;margin-top:4px"><div style="width:2%;height:100%;background:var(--aw-text-4)"></div></div></div>
-      <div><div class="row" style="justify-content:space-between"><span style="font-size:12px"><span data-i18n="dash-page:text.022">故障</span></span><span class="mono" style="font-size:11px">17</span></div><div style="height:6px;background:var(--aw-fill-3);border-radius:3px;overflow:hidden;margin-top:4px"><div style="width:0.5%;height:100%;background:var(--aw-danger)"></div></div></div>
+      <div><div class="row" style="justify-content:space-between"><span style="font-size:12px"><span data-i18n="dash-page:text.019">在线</span></span><span class="mono" style="font-size:11px">11,902</span></div><div style="height:6px;background:var(--aw-chart-track);border-radius:3px;overflow:hidden;margin-top:4px" aria-hidden="true"><div style="width:95.3%;height:100%;background:var(--aw-chart-success)"></div></div></div>
+      <div><div class="row" style="justify-content:space-between"><span style="font-size:12px"><span data-i18n="dash-page:text.020">升级中</span></span><span class="mono" style="font-size:11px">312</span></div><div style="height:6px;background:var(--aw-chart-track);border-radius:3px;overflow:hidden;margin-top:4px" aria-hidden="true"><div style="width:2.5%;height:100%;background:var(--aw-chart-info)"></div></div></div>
+      <div><div class="row" style="justify-content:space-between"><span style="font-size:12px"><span data-i18n="dash-page:text.021">离线</span></span><span class="mono" style="font-size:11px">255</span></div><div style="height:6px;background:var(--aw-chart-track);border-radius:3px;overflow:hidden;margin-top:4px" aria-hidden="true"><div style="width:2.04%;height:100%;background:var(--aw-chart-neutral)"></div></div></div>
+      <div><div class="row" style="justify-content:space-between"><span style="font-size:12px"><span data-i18n="dash-page:text.022">故障</span></span><span class="mono" style="font-size:11px">17</span></div><div style="height:6px;background:var(--aw-chart-track);border-radius:3px;overflow:hidden;margin-top:4px" aria-hidden="true"><div style="width:0.14%;height:100%;background:var(--aw-chart-danger)"></div></div></div>
     </div>
   </div>
 </div>

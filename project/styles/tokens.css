@@ -95,18 +95,24 @@
   --aw-h-md: 32px;
   --aw-h-lg: 40px;
 
-  /* Chart series — 8 hue palette consumed by echarts theme (charts.js)
-     antd v6 数据可视化推荐色板(ant-design-charts Geometric 主题改良),
-     感知亮度统一便于多系列共存;chart-1 沿用 antd blue-6 而非品牌 -7 阶,
-     避免实心 bar/area 填充过重(brand -7 留给 button/link 等强反馈) */
-  --aw-chart-1: #1677FF;  /* antd blue-6     — 主蓝     */
-  --aw-chart-2: #5AD8A6;  /* aqua green      — 第二序列 */
-  --aw-chart-3: #5D7092;  /* indigo gray     — 中性辅色 */
-  --aw-chart-4: #F6BD16;  /* gold            — 暖色提示 */
-  --aw-chart-5: #E8684A;  /* coral           — 警示不刺眼 */
-  --aw-chart-6: #6DC8EC;  /* light cyan      — 蓝系扩展 */
-  --aw-chart-7: #9270CA;  /* plum            — 紫系点缀 */
-  --aw-chart-8: #FF9D4D;  /* soft orange     — 暖色扩展 */
+  /* Chart marks — single series, categorical series, and semantic status */
+  --aw-chart-primary: #005BFF;
+  --aw-chart-1: #773EF0;
+  --aw-chart-2: #0086B5;
+  --aw-chart-3: #D51B88;
+  --aw-chart-4: #D05A0D;
+  --aw-chart-5: #526B94;
+  --aw-chart-6: #12804A;
+  --aw-chart-7: #1F56DF;
+  --aw-chart-8: #896300;
+  --aw-chart-info: #005BFF;
+  --aw-chart-success: #008E6B;
+  --aw-chart-neutral: #7B8CA8;
+  --aw-chart-warning: #C46500;
+  --aw-chart-danger: #EB2854;
+  --aw-chart-track: #F6F7F9;
+  --aw-chart-success-text: #006B52;
+  --aw-login-ambient-accent: #5AD8A6;
 
   /* Tier expansion — 对齐 antd v6 token 阶数。
      border-4 = 比 border-3 更浅 (近 bg);
@@ -183,15 +189,24 @@
   --aw-shadow-2: 0 4px 12px rgba(0, 0, 0, 0.5);
   --aw-shadow-3: 0 8px 24px rgba(0, 0, 0, 0.6);
 
-  /* Chart series dark — 同色相提亮 1-2 阶,确保 dark bg 上可辨识 */
-  --aw-chart-1: #4096FF;  /* antd blue-5 */
-  --aw-chart-2: #73E0BD;
-  --aw-chart-3: #8AA0C7;
-  --aw-chart-4: #FFD24D;
-  --aw-chart-5: #FF8B6B;
-  --aw-chart-6: #87DCEC;
-  --aw-chart-7: #B393E0;
-  --aw-chart-8: #FFB070;
+  /* Chart marks — explicit dark theme values */
+  --aw-chart-primary: #6B9AFF;
+  --aw-chart-1: #A886FF;
+  --aw-chart-2: #30C7DC;
+  --aw-chart-3: #F277C2;
+  --aw-chart-4: #FF935E;
+  --aw-chart-5: #94AFDB;
+  --aw-chart-6: #4EDB98;
+  --aw-chart-7: #779FFF;
+  --aw-chart-8: #E3BD53;
+  --aw-chart-info: #6B9AFF;
+  --aw-chart-success: #2AC9A1;
+  --aw-chart-neutral: #718098;
+  --aw-chart-warning: #FFB545;
+  --aw-chart-danger: #FF688A;
+  --aw-chart-track: #252A33;
+  --aw-chart-success-text: #2AC9A1;
+  --aw-login-ambient-accent: #73E0BD;
 
   /* Tier expansion — dark */
   --aw-border-4: #2D323C;

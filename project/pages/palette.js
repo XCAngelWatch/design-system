@@ -6,7 +6,7 @@
   <p class="section-eyebrow"><span data-i18n="palette:t001">设计基础 · 扩展色板</span></p>
   <h2><span data-i18n="palette:t002">扩展色板候选 Extended Palette</span></h2>
   <p class="lede"><span data-i18n="palette:t003">机构分组、设备类型、标签分类有时需要品牌色与状态色之外的分类色。本页展示 8 色</span> <b><span data-i18n="palette:t004">候选标签色板</span></b><span data-i18n="palette:t005">（中性、红、橙、金、绿、青、蓝、紫），用于评估文字 / 底色对比度与业务区分度。它不是当前已发布的 runtime token 或 TypeScript 包；业务实现只能使用已存在的语义 token 与图表 token。</span></p>
-  <div class="alert info" style="margin:10px 0 18px"><div class="ico">i</div><div class="content"><strong><span data-i18n="palette:t006">候选标签色板 ≠ 已发布图表序列色板。</span></strong><span data-i18n="palette:t007">本页为</span><b><span data-i18n="palette:t008">标签 / Tag / Pill 分类</span></b><span data-i18n="palette:t009">保留候选命名草案，例如</span> <code>--aw-{hue}-{step}</code><span data-i18n="palette:t010">；当前并没有 40 个 runtime 变量。</span><b><span data-i18n="palette:t011">多系列图表</span></b><span data-i18n="palette:t012">使用已发布的 8 色序列 token</span> <code>--aw-chart-1..8</code><span data-i18n="palette:t013">，优化"序列间区分度 + 色弱可达"，详见</span> <a href="#/charts" style="color: var(--aw-primary-text)"><span data-i18n="palette:t014">Charts 页</span></a><span data-i18n="palette:t015">。候选分类色获得架构、对比度与 Light/Dark 审核前不得复制到业务代码。</span></div></div>
+  <div class="alert info" style="margin:10px 0 18px"><div class="ico">i</div><div class="content"><strong><span data-i18n="palette:t006">候选色供分类标签评估。</span></strong><span data-i18n="palette:t007">本页为</span><b><span data-i18n="palette:t008">标签 / Tag / Pill 分类</span></b><span data-i18n="palette:t009">保留候选命名草案，例如</span> <code>--aw-{hue}-{step}</code><span data-i18n="palette:t010">；当前并没有 40 个 runtime 变量。</span><b><span data-i18n="palette:t011">图表</span></b><span data-i18n="palette:t012">按单序列、分类和图形状态选择图表令牌。</span> <code>--aw-chart-1..8</code><span data-i18n="palette:t013"> 用于区分业务分类。完整取色规则见</span> <a href="#/charts" style="color: var(--aw-primary-text)"><span data-i18n="palette:t014">Charts 页</span></a><span data-i18n="palette:t015">。候选分类色获得架构、对比度与 Light/Dark 审核前不得复制到业务代码。</span></div></div>
 
   <div class="ext-palette">
     <!-- Neutral -->
@@ -197,7 +197,7 @@
     <div class="surface" style="font-size:12.5px;line-height:1.7">
 <b style="color:var(--aw-text-1)"><span data-i18n="palette:t069">落地</span></b><br/>
 <span data-i18n="palette:t070">· 当前 runtime 分类语义只使用</span> <code>--aw-primary / --aw-success / --aw-warning / --aw-danger / --aw-info</code><br/>
-<span data-i18n="palette:t072">· 图表序列只使用</span> <code>--aw-chart-1..8</code><br/>
+<span data-i18n="palette:t072">· 图表色按用途使用专用令牌</span> <code>--aw-chart-primary</code> / <code>--aw-chart-1..8</code> / <code style="overflow-wrap:anywhere">--aw-chart-{info,success,neutral,warning,danger}</code><br/>
 <span data-i18n="palette:t073">· 扩展分类色必须先提升到源 token，并显式提供 Light/Dark 值；不使用 algorithm 自动派生</span><br/>
 <span data-i18n="palette:t074">· 提升前，本页色阶只用于设计评估，不得作为已发布 API 引用</span>
     </div>
